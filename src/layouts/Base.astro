@@ -1,4 +1,5 @@
 ---
+import { serializeJsonLd } from '../lib/jsonld';
 import '../styles/global.css';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from '../lib/config';
 
@@ -68,7 +69,7 @@ const ogImageUrl = hasSocialImage && ogImage
 
   <!-- Structured Data -->
   {structuredData.map((schema) => (
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
   ))}
 
   <!-- Ahrefs Web Analytics -->
