@@ -150,7 +150,7 @@ const productos = [
     title="Etiquetas Impresas de PVC Retráctil"
     description="Etiquetas termoencogibles que abrazan el envase en todo su contorno. Hasta 6 tintas por rotograbado. Cobertura completa o parcial con datos legales, hologramas o diseño de temporada."
     primaryCta={{ text: 'Cotizar Etiquetas', href: '/cotizar/' }}
-    secondaryCta={{ text: 'Ver Proceso', href: '/contacto/' }}
+    secondaryCta={{ text: 'Contacto y cotización', href: '/contacto/' }}
     metrics={[
       { value: '6', label: 'Tintas' },
       { value: '360°', label: 'Cobertura' },
@@ -205,7 +205,7 @@ const productos = [
               </ul>
               <div class="product-card__ctas">
                 {p.slug ? (
-                  <a href={`/productos/${p.slug}/`} class="product-card__btn product-card__btn--primary">Ver producto</a>
+                  <a href={`/productos/${p.slug}/`} class="product-card__btn product-card__btn--primary">Especificaciones de {p.title.toLowerCase()}</a>
                 ) : (
                   <a href="/cotizar/" class="product-card__btn product-card__btn--primary">Cotizar</a>
                 )}

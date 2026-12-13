@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run validate:mdx && astro build",
+    "build": "npm run validate:mdx && astro build && node scripts/check-anclas.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "validate:mdx": "node scripts/validate-mdx.mjs",

@@ -150,7 +150,7 @@ const productos = [
     title="Maquinaria de Aplicación Termoencogible"
     description="Túneles de calor, aplicadoras y pistolas industriales para la contracción de sellos, mangas y cápsulas de PVC. Fabricación propia. Instalación y capacitación incluidas."
     primaryCta={{ text: 'Cotizar Maquinaria', href: '/cotizar/' }}
-    secondaryCta={{ text: 'Ver Demo en Planta', href: '/contacto/' }}
+    secondaryCta={{ text: 'Contacto y cotización', href: '/contacto/' }}
     metrics={[
       { value: '120', label: 'Envases/min' },
       { value: '180°C', label: 'Temp. máx.' },
@@ -205,7 +205,7 @@ const productos = [
               </ul>
               <div class="product-card__ctas">
                 {p.slug ? (
-                  <a href={`/productos/${p.slug}/`} class="product-card__btn product-card__btn--primary">Ver producto</a>
+                  <a href={`/productos/${p.slug}/`} class="product-card__btn product-card__btn--primary">Especificaciones de {p.title.toLowerCase()}</a>
                 ) : (
                   <a href="/cotizar/" class="product-card__btn product-card__btn--primary">Cotizar</a>
                 )}

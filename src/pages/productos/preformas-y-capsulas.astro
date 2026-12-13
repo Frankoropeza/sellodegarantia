@@ -205,7 +205,7 @@ const productos = [
               </ul>
               <div class="product-card__ctas">
                 {p.slug ? (
-                  <a href={`/productos/${p.slug}/`} class="product-card__btn product-card__btn--primary">Ver producto</a>
+                  <a href={`/productos/${p.slug}/`} class="product-card__btn product-card__btn--primary">Especificaciones de {p.title.toLowerCase()}</a>
                 ) : (
                   <a href="/cotizar/" class="product-card__btn product-card__btn--primary">Cotizar</a>
                 )}

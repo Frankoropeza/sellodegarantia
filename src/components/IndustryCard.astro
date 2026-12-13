@@ -20,7 +20,7 @@ const { title, description, href, image } = Astro.props;
   <div class="industry-card__body">
     <h3 class="industry-card__title">{title}</h3>
     <p class="industry-card__desc">{description}</p>
-    <a href={href} class="industry-card__btn">Ver industria</a>
+    <a href={href} class="industry-card__btn">{title}</a>
   </div>
 </article>
 
