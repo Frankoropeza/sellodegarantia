@@ -2,6 +2,7 @@
 import { SITE_NAME, PHONE, PHONE_HREF, EMAIL, LOCATION, CATEGORIES, INDUSTRIES } from '../lib/config';
 
 const year = new Date().getFullYear();
+const isHome = (Astro.url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/') === '/';
 ---
 
 <footer class="footer">
@@ -51,7 +52,10 @@ const year = new Date().getFullYear();
 
     <div class="footer__bottom">
       <p>© {year} {SITE_NAME}. Todos los derechos reservados.</p>
-      <a href="/aviso-de-privacidad/">Aviso de Privacidad</a>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="/aviso-de-privacidad/">Aviso de Privacidad</a>
+        {isHome && <a href="https://origenlab.com" rel="noopener external">origenlab.com · diseño web</a>}
+      </div>
     </div>
   </div>
 </footer>

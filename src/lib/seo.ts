@@ -77,7 +77,7 @@ export function localBusinessSchema() {
   };
 }
 
-export function webSiteSchema() {
+export function webSiteSchema(isHome = false) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -89,6 +89,16 @@ export function webSiteSchema() {
       name: SITE_NAME,
       url: SITE_URL,
     },
+    ...(isHome
+      ? {
+          creator: {
+            '@type': 'Organization',
+            '@id': 'https://origenlab.com/#organization',
+            name: 'OrigenLab',
+            url: 'https://origenlab.com',
+          },
+        }
+      : {}),
     inLanguage: 'es-MX',
   };
 }
