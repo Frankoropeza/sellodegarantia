@@ -1,0 +1,26 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import IndustryCard from './IndustryCard.astro';
+import { INDUSTRIES } from '../config/site';
+interface Props { home?: boolean }
+const {home = false} = Astro.props;
+const industrias = home ? INDUSTRIES : INDUSTRIES.slice(0, 6);
+---
+<section class="section" id="industrias">
+  <div class="container">
+    <SectionHeading eyebrow="Industrias" title="¿Para qué industrias fabricamos sellos de garantía?" body={home ? [
+      'Atendemos ocho sectores con requerimientos distintos de sellado, calibre y resistencia. Llevamos 28 años fabricando para farmacéutica, alimentos, agua, vinos, productos naturales, gas, papelería y juguetes.',
+      'Localice primero el envase que maneja su línea. Las fichas por industria relacionan el tipo de cierre con los sellos, las mangas o las cápsulas que se usan en ese sector.',
+    ] : [
+      'Las presentaciones varían según el envase y el sector. Seleccione su industria para revisar qué productos se usan con sus frascos, botellas o contenedores.',
+      'En las páginas de cada sector encontrará aplicaciones, especificaciones técnicas y preguntas frecuentes para preparar su cotización.',
+    ]} />
+    <div class:list={['reticula', {'industrias-ocho': home}]}>
+      {industrias.map(i => <IndustryCard title={i.name} description={i.description} href={i.href} image={i.image} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width:64rem) { .reticula.industrias-ocho { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

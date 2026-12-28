@@ -1,5 +1,5 @@
 ---
-import BlogLayout from "../../layouts/BlogLayout.astro";
+import BlogLayout from "../../layouts/ArticleLayout.astro";
 
 const title = "Normativa COFEPRIS para sellos en medicamentos";
 const description = "Qué exige COFEPRIS para sellos de seguridad en medicamentos. Requisitos de inviolabilidad, materiales aprobados y cómo cumplir la norma. Fabricante certificado.";
@@ -61,12 +61,14 @@ const category = "Farmacéutica";
 ---
 
 <BlogLayout
+  heading="Sellos para medicamentos y requisitos de COFEPRIS"
   title={title}
   description={description}
   canonical={canonical}
   image={image}
   imageAlt={imageAlt}
   category={category}
+  topics={["¿Qué Dice COFEPRIS sobre la Inviolabilidad de Envases?", "Materiales Aceptados: ¿Cualquier PVC Funciona?"]}
   schemaMarkup={schemaMarkup}
 >
       <p>COFEPRIS (Comisión Federal para la Protección contra Riesgo Sanitario) es la autoridad en México que regula medicamentos, biológicos y productos sanitarios. Uno de los requisitos más estrictos que exige es la <strong>inviolabilidad de los envases</strong> — en otras palabras, que cualquier intento de abrir, manipular o alterar un medicamento sea evidente e imposible de ocultar.</p>
@@ -75,11 +77,11 @@ const category = "Farmacéutica";
 
       <p>La película PVC termoencogible que usas para sellar tus envases no es un detalle estético — es parte integral de tu cumplimiento normativo. En esta guía técnica explicamos qué exige COFEPRIS exactamente, qué materiales son aprobados, cómo elegir el sello correcto, y qué errores más comunes llevan a rechazos en auditorías.</p>
 
-      <h2>¿Qué Dice COFEPRIS sobre la Inviolabilidad de Envases?</h2>
+      <h2>¿Qué dice COFEPRIS sobre la inviolabilidad de envases?</h2>
 
       <p>La norma oficial que aplica es la <strong>NOM-073-SSA1-2015</strong>, que establece requisitos para medicamentos y está implementada por COFEPRIS. El punto clave es este:</p>
 
-      <p><em>"Los envases de medicamentos deben estar diseñados y fabricados de tal forma que protejan el producto de contaminación, eviten su adulteración, y demuestren inequívocamente cualquier intento de apertura o manipulación no autorizada."</em></p>
+      <p><em>«Los envases de medicamentos deben estar diseñados y fabricados de tal forma que protejan el producto de contaminación, eviten su adulteración, y demuestren inequívocamente cualquier intento de apertura o manipulación no autorizada.»</em></p>
 
       <p>Lo que significa en la práctica:</p>
 
@@ -90,19 +92,19 @@ const category = "Farmacéutica";
         <li><strong>Trazabilidad:</strong> si imprimes código de barras o lote en el sello, esa información debe ser legible y duradera durante toda la vida útil del producto.</li>
       </ul>
 
-      <p>COFEPRIS no dice "tienes que usar película de 40 micras" — lo que dice es que tu envase tiene que cumplir estos requisitos. Es responsabilidad tuya, como fabricante, elegir el material y el sello que garantice el cumplimiento.</p>
+      <p>COFEPRIS no dice «tienes que usar película de 40 micras» — lo que dice es que tu envase tiene que cumplir estos requisitos. Es responsabilidad tuya, como fabricante, elegir el material y el sello que garantice el cumplimiento.</p>
 
-      <h2>Materiales Aceptados: ¿Cualquier PVC Funciona?</h2>
+      <h2>Materiales aceptados: ¿cualquier PVC funciona?</h2>
 
       <p>Aquí es donde muchos fabricantes se equivocan. <strong>No, no cualquier PVC funciona.</strong></p>
 
       <p>COFEPRIS exige que todos los materiales de envase estén certificados y que cumplan con estándares internacionales de seguridad alimentaria y farmacéutica. Para película PVC termoencogible, esto significa:</p>
 
-      <h3>Grado Farmacéutico vs. Grado Industrial</h3>
+      <h3>Grado farmacéutico vs. grado industrial</h3>
 
       <p>Película PVC industrial (la barata) está diseñada para alimentos secos, artesanías, productos electrónicos. Puede tener aditivos que son seguros para contacto superficial, pero no están aprobados para medicamentos.</p>
 
-      <p>Película PVC grado farmacéutico está fabricada bajo principios de "Buenas Prácticas de Manufactura" (BPM) y cumple:</p>
+      <p>Película PVC grado farmacéutico está fabricada bajo principios de «Buenas Prácticas de Manufactura» (BPM) y cumple:</p>
 
       <ul>
         <li><strong>Farmacopea USP (United States Pharmacopeia):</strong> estándar internacional de pureza y seguridad. Cualquier PVC que toque medicamento debe pasar análisis de metales pesados, plastificantes migrables, y residuos tóxicos.</li>
@@ -113,17 +115,17 @@ const category = "Farmacéutica";
 
       <p>Tumipack fabrica película PVC grado farmacéutico desde hace 28 años. Cada lote sale con análisis de laboratorio que demuestra cumplimiento USP. Además, mantenemos trazabilidad completa — si algún problema sale a la luz, podemos reconstruir exactamente qué lotes se distribuyeron y cuándo.</p>
 
-      <h2>Los 5 Requisitos Técnicos que Debe Cumplir tu Sello Farmacéutico</h2>
+      <h2>Los 5 requisitos técnicos que debe cumplir tu sello farmacéutico</h2>
 
       <p>Aquí van los 5 puntos que COFEPRIS va a revisar cuando audita tu línea:</p>
 
-      <h3>1. Adhesión Perfecta (Sin Burbujas, Sin Plegamientos)</h3>
+      <h3>1. Adhesión perfecta (sin burbujas, sin plegamientos)</h3>
 
       <p>La película tiene que quedar pegada al envase de forma uniforme, sin aire atrapado y sin arrugas. Cualquier burbuja o pliegue es un punto débil — el medicamento puede oxidarse, el sello puede romperse, y COFEPRIS lo rechaza.</p>
 
       <p>Esto depende de tres variables: calibre de película, temperatura del túnel y velocidad de línea. Usa 40-50 micras (recomendamos 40 para farmacéutica), temperatura 85-100°C y velocidad que tu máquina aguante sin apurar. Si tienes problemas de plegamientos, es probable que el calibre no sea el óptimo para tu línea.</p>
 
-      <h3>2. Sellado Hermético (Cierre Completo)</h3>
+      <h3>2. Sellado hermético (cierre completo)</h3>
 
       <p>No puede haber una microabertura donde entre aire o humedad. La película tiene que sellar completamente el envase, cubriendo desde el borde superior hasta donde termina la rosca o tapa.</p>
 
@@ -137,7 +139,7 @@ const category = "Farmacéutica";
 
       <p>Tumipack trabaja con muchos productores de medicamentos que tienen máquinas antiguas. Incluso en líneas de 40 años, con película PVC correcta y calibración adecuada, logramos sellos herméticamente perfectos.</p>
 
-      <h3>3. Resistencia a Ciclos de Temperatura</h3>
+      <h3>3. Resistencia a ciclos de temperatura</h3>
 
       <p>Los medicamentos viajan en camión desde el fabricante hasta distribuidoras, farmacias, clínicas. Pasan por temperatura ambiente, frío (si es necesario), y exposición al sol. El sello tiene que resistir todo eso sin degradarse.</p>
 
@@ -145,19 +147,19 @@ const category = "Farmacéutica";
 
       <p>Con película PVC grado farmacéutico de Tumipack, este requisito se cumple automáticamente. Nuestro material está formulado específicamente para estos ciclos extremos.</p>
 
-      <h3>4. Integridad de Impresión (Si Imprimes en el Sello)</h3>
+      <h3>4. Integridad de impresión (si imprimes en el sello)</h3>
 
       <p>Muchos fabricantes imprimen el lote, fecha de vencimiento o código de barras directamente en la película usando rotograbado. COFEPRIS exige que esa impresión sea legible durante toda la vida útil del medicamento — sin decolorarse, sin borrarse.</p>
 
       <p>Tumipack tiene capacidad de impresión rotograbado hasta 6 tintas. La tinta se adhiere a nivel molecular a la película, no se borra con el tiempo, y es resistente a luz UV y cambios de temperatura.</p>
 
-      <h3>5. Demostración de Inviolabilidad en Inspección</h3>
+      <h3>5. Demostración de inviolabilidad en inspección</h3>
 
       <p>Este es el test más importante: cuando COFEPRIS llega a tu fábrica, toman muestras de tus productos acabados y deliberadamente intentan abrir los envases. Si es posible abrir sin que el sello se rompa o quede marcado, fallas la auditoría.</p>
 
-      <p>El envase tiene que demostrarse "inviolable" — es decir, que cualquier intento de apertura deja evidencia clara de que fue manipulado. Esto se logra con calibre correcto, ajuste perfecto, y material de calidad.</p>
+      <p>El envase tiene que demostrarse «inviolable» — es decir, que cualquier intento de apertura deja evidencia clara de que fue manipulado. Esto se logra con calibre correcto, ajuste perfecto, y material de calidad.</p>
 
-      <h2>Cómo Certificar tu Línea con Proveedores Aprobados</h2>
+      <h2>Cómo certificar tu línea con proveedores aprobados</h2>
 
       <p>Cuando COFEPRIS audita, una de las primeras cosas que revisa es tu listado de proveedores calificados. ¿Quién te provee las materias primas? ¿Tienes análisis de ellos? ¿Hay auditorías?</p>
 
@@ -182,31 +184,31 @@ const category = "Farmacéutica";
         <li>Capacitación a tu equipo — visitamos tu fábrica sin costo, capacitamos a operarios sobre la película, sobre problemas comunes y soluciones.</li>
       </ul>
 
-      <h2>Errores Que Llevan a Rechazos en Auditorías</h2>
+      <h2>Errores que llevan a rechazos en auditorías</h2>
 
       <p>Llevamos 28 años viendo auditorías de COFEPRIS. Estos son los errores más comunes que llevan a rechazos o hallazgos:</p>
 
-      <h3>Error #1: "Usamos película industrial porque es más barata"</h3>
+      <h3>Error #1: «usamos película industrial porque es más barata»</h3>
 
       <p>Resultado garantizado: rechazo en auditoría. COFEPRIS va a detectar que la película no es grado farmacéutico y va a clausurar tu línea hasta que cambies. El ahorro de $200 en una semana de producción te cuesta un mes de parada. No vale la pena.</p>
 
-      <h3>Error #2: "No tenemos Certificado de Análisis del proveedor"</h3>
+      <h3>Error #2: «no tenemos certificado de análisis del proveedor»</h3>
 
       <p>Si no puedes demostrar que tu película fue analizada y cumple especificaciones, COFEPRIS asume que no cumple. Hallazgo directo. Exige a tu proveedor el CoA sin negociación — es obligatorio.</p>
 
-      <h3>Error #3: "Cambiamos de proveedor sin hacer pruebas"</h3>
+      <h3>Error #3: «cambiamos de proveedor sin hacer pruebas»</h3>
 
       <p>Película nueva, línea nueva — pueden haber cambios mínimos en elasticidad, temperatura de encogimiento, velocidad óptima. Si cambias proveedor sin pruebas y el sello empieza a tener arrugas, es hallazgo de calidad. Siempre haz lotes de prueba antes de cambiar.</p>
 
-      <h3>Error #4: "No tenemos expediente del proveedor"</h3>
+      <h3>Error #4: «no tenemos expediente del proveedor»</h3>
 
       <p>COFEPRIS exige que tengas documentada toda la relación con tus proveedores. Dónde están, quién es responsable, análisis de cada lote, auditorías realizadas. Si no tienes nada documentado, hallazgo crítico. Crea el expediente ahora si no lo tienes.</p>
 
-      <h3>Error #5: "El sello se arruó, pero es mínimo — lo dejamos pasar"</h3>
+      <h3>Error #5: «el sello se arruó, pero es mínimo — lo dejamos pasar»</h3>
 
       <p>Las pruebas de inviolabilidad de COFEPRIS son rigurosas. Incluso una arruga pequeña puede ser un punto débil donde la película se rompe. Cuando auditan, toman 30 unidades al azar de tu producción e intentan abrir cada una. Si 2 o más se abren sin dificultad, fallas. Control de calidad es cero tolerancia en medicamentos.</p>
 
-      <h2>Preguntas Frecuentes de Responsables de Planta Farmacéutica</h2>
+      <h2>Preguntas frecuentes de responsables de planta farmacéutica</h2>
 
       <h3>¿COFEPRIS exige un calibre específico para sellos?</h3>
 
@@ -224,7 +226,7 @@ const category = "Farmacéutica";
 
       <p>Posiblemente. COFEPRIS actualiza normas periódicamente. Si hubiera cambio, te lo comunicaríamos inmediatamente y te asesoraríamos sobre qué película usar. En 28 años, los requisitos fundamentales (inviolabilidad, hermético, grado farmacéutico) no han cambiado — solo se han reforzado.</p>
 
-      <h2>Cómo Empezar: Checklist de Cumplimiento COFEPRIS</h2>
+      <h2>Cómo empezar: checklist de cumplimiento COFEPRIS</h2>
 
       <p><strong>Si eres un nuevo fabricante farmacéutico:</strong></p>
 
@@ -253,6 +255,6 @@ const category = "Farmacéutica";
 
       <p>La diferencia entre cumplir COFEPRIS y no cumplir es tu línea de producción activa o cerrada. No es un gasto, es una inversión en legalidad y supervivencia del negocio.</p>
 
-      <p>Si tienes dudas sobre especificaciones exactas, calibre, o cómo implementar esto en tu línea, <a href="/cotizar/">contacta a Tumipack</a>. Hacemos consultoría técnica sin costo. Tu cumplimiento normativo es nuestro éxito.</p>
+      <p>Si tienes dudas sobre especificaciones exactas, calibre, o cómo implementar esto en tu línea, contacta a <a href="/cotizar/">ventas de Tumipack</a>. Hacemos consultoría técnica sin costo. Tu cumplimiento normativo es nuestro éxito.</p>
 
 </BlogLayout>

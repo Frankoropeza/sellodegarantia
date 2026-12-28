@@ -1,6 +1,6 @@
 ---
 title: "Sello Impreso a 6 Tintas Rotograbado PVC"
-description: "Sello de garantía con impresión rotograbado hasta 6 tintas: logotipo, código de barras, texto legal y diseño completo sobre PVC termoencogible. Resolución."
+description: "Sello de garantía con impresión rotograbado hasta 6 tintas: logotipo, código de barras, texto legal y diseño completo sobre PVC termoencogible."
 categoria: "sellos-de-garantia"
 subcategoria: "sello-impreso"
 imagen: "/img/productos/sello-impreso-6-tintas-rotograbado.avif"

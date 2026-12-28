@@ -1,0 +1,121 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-500.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-700.css';
+@import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
+@import '@fontsource/ibm-plex-sans-condensed/latin-700.css';
+/* Colores de marca, tipografía y ritmo del sitio. */
+
+:root {
+  /* Colors */
+  --c-ink: #1A1A2E;
+  --c-bg: #FFFFFF;
+  --c-surface: #F8FAFC;
+  --c-card: #FFFFFF;
+  --c-ink-2: #1E293B;
+  --c-muted: #475569;
+  --c-primary: #0047AB;
+  --c-on-primary: #FFFFFF;
+  --c-on-dark: #FFFFFF;
+  --c-dark: #18181B;
+  --c-on-wa: #FFFFFF;
+  --c-wa: #117837;
+  --c-wa-text: #117837;
+  --c-danger: #9A2619;
+  --c-success: #17613F;
+  --c-warning: #794000;
+  --c-accent: #FF6B00;
+  --c-on-accent: #171B22;
+  --color-primary: var(--c-primary);
+  --color-primary-dark: #003580;
+  --color-secondary: var(--c-ink);
+  --color-accent: var(--c-accent);
+  --color-accent-dark: #E05E00;
+  --color-white: var(--c-bg);
+  --color-gray-50: var(--c-surface);
+  --color-gray-100: #F1F5F9;
+  --color-gray-200: #E2E8F0;
+  --color-gray-300: #CBD5E1;
+  --color-gray-400: #94A3B8;
+  --color-gray-600: var(--c-muted);
+  --color-gray-800: var(--c-ink-2);
+  --color-gray-900: #0F172A;
+  --color-dark: var(--c-dark);
+
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-display: 'IBM Plex Sans Condensed', sans-serif;
+  --font-primary: var(--font-display);
+  /* Typography */
+  --font-family: var(--font-body);
+  --font-size-xs: 0.875rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  color-scheme: light;
+  --space-24: 6rem;
+
+  /* Borders & Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --border-width: 1px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+
+  /* Layout */
+  --container-max: 1400px;
+  --container-padding: 1.25rem;
+}
+
+html { scrollbar-gutter: stable; }
+a,button,input,select,textarea,summary { touch-action: manipulation; }
+
+:root {
+  /* ---------- ESPACIO FLUIDO (generado: scripts/escala-fluida.mjs) ----------
+     Cada token va de su mínimo (a 768 px de ancho) a su máximo (a 1440 px) en
+     línea recta. El nombre es el rango en px. NO editar a mano: cambia RANGOS
+     en el script y vuelve a emitir (node scripts/escala-fluida.mjs --emit). */
+  --space-fluid-19-32: clamp(1.1875rem, 0.2589rem + 1.9345vi, 2rem);
+  --space-fluid-24-48: clamp(1.5rem, -0.2143rem + 3.5714vi, 3rem);
+  --space-fluid-24-64: clamp(1.5rem, -1.3571rem + 5.9524vi, 4rem);
+  --space-fluid-32-56: clamp(2rem, 0.2857rem + 3.5714vi, 3.5rem);
+  --space-fluid-32-64: clamp(2rem, -0.2857rem + 4.7619vi, 4rem);
+  --space-fluid-32-80: clamp(2rem, -1.4286rem + 7.1429vi, 5rem);
+
+  /* ---------- TIPO FLUIDO (generado: scripts/escala-fluida.mjs) -------------
+     Seis tamaños y nada más: del h1 del hero al h3 de un artículo. Misma curva
+     que el espacio, mismo criterio de nombre. Un titular que no entre en uno de
+     estos seis no necesita un tamaño nuevo: necesita otra jerarquía. */
+  --text-fluid-16-19: clamp(1rem, 0.7857rem + 0.4464vi, 1.1875rem);
+  --text-fluid-22-32: clamp(1.375rem, 0.6607rem + 1.4881vi, 2rem);
+  --text-fluid-24-36: clamp(1.5rem, 0.6429rem + 1.7857vi, 2.25rem);
+  --text-fluid-27-48: clamp(1.6875rem, 0.1875rem + 3.125vi, 3rem);
+  --text-fluid-34-76: clamp(2.125rem, -0.875rem + 6.25vi, 4.75rem);
+}

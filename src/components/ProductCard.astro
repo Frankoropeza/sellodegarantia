@@ -1,0 +1,34 @@
+---
+import { enOracion } from '../lib/titulos';
+import Img from './Img.astro';
+interface Props {
+  title: string; href: string; description: string; image?: string;
+  variants?: {name: string; href?: string}[];
+  price?: string;
+  contact?: string;
+}
+const {title, href, description, image, variants = [], price, contact} = Astro.props;
+---
+<article class="product-card">
+  {image && <Img uso="tarjeta" src={image} alt={title} class="product-card__image" />}
+  <div class="product-card__body">
+    <h3><a href={href}>{enOracion(title)}</a></h3>
+    <p>{description}</p>
+    {variants.length > 0 && <ul role="list">
+      {variants.map(v => <li>{v.href ? <a href={v.href}>{v.name}</a> : v.name}</li>)}
+    </ul>}
+    {price && <p class="product-card__price">{price}</p>}
+    {contact && <a class="product-card__contact" href="/contacto/">{contact}</a>}
+  </div>
+</article>
+<style>
+  .product-card { display:flex; flex-direction:column; min-width:0; border:1px solid var(--color-gray-300); background:white; border-radius:.75rem; overflow:hidden; }
+  .product-card__image { display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; }
+  .product-card__body { padding:1.25rem; display:grid; gap:.8rem; align-content:start; }
+  h3 { text-wrap: balance; font-size:1.2rem; }
+  p,li { color:var(--color-gray-600); line-height:1.5; }
+  li { border-bottom:1px solid var(--color-gray-200); padding:.35rem 0; font-size:.9375rem; }
+  a { color:var(--color-primary); text-decoration:underline; text-underline-offset:.16em; }
+  .product-card__price { font-size:.875rem; font-weight:700; }
+  .product-card__contact { font-size:.9375rem; }
+</style>

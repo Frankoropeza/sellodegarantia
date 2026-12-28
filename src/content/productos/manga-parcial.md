@@ -1,6 +1,6 @@
 ---
 title: "Manga Retráctil Parcial para Envases PVC"
-description: "Manga de PVC termoencogible de altura reducida para cubrir zona de etiqueta, cuello o base del envase. Liso o impreso. Calibres 45-60 micras. Desde 1,000."
+description: "Manga de PVC termoencogible de altura reducida para cubrir zona de etiqueta, cuello o base del envase. Liso o impreso. Calibres 45-60 micras. Desde 1,000 metros lineales en versión lisa."
 categoria: "mangas-retractiles"
 subcategoria: "manga-parcial"
 imagen: "/img/productos/manga-parcial-pvc.avif"

@@ -1,0 +1,24 @@
+---
+import { enOracion } from '../lib/titulos';
+import SectionHeading from './SectionHeading.astro';
+interface Razon { title:string; description:string; href:string }
+interface Props { items?: Razon[] }
+const { items = [
+  {title:'Producto a la medida', description:'La película se selecciona según las medidas del envase y la zona que desea cubrir. Las familias del catálogo separan bandas de cierre, mangas y etiquetas.', href:'/productos/'},
+  {title:'Elección del acabado', description:'La película lisa deja visible el envase. Si el proyecto requiere un diseño, puede indicar qué textos y elementos deben imprimirse sobre la pieza.', href:'/productos/etiquetas-impresas/'},
+  {title:'Asesoría para su línea', description:'Envíe los datos de su envase y explique cómo se aplicará la película. Con esa información se revisa la presentación que conviene cotizar.', href:'/contacto/'},
+]} = Astro.props;
+---
+<section class="section" id="ventajas"><div class="container">
+  <SectionHeading eyebrow="Fabricación directa" title="Cómo elegir la película para su proyecto" body={[
+    'El envase, la presentación y el método de aplicación determinan qué tipo de pieza conviene solicitar. La comparación empieza por saber dónde debe contraerse la película.',
+    'Antes de enviar una solicitud, tenga a mano las medidas, la cantidad aproximada y el diseño si requiere impresión. Estos datos ayudan a precisar el pedido.',
+  ]} />
+  <ul class="reticula razones" role="list">{items.map(f => <li><h3><a href={f.href}>{enOracion(f.title)}</a></h3><p>{f.description}</p></li>)}</ul>
+</div></section>
+<style>
+  li { border-top:3px solid var(--color-primary); padding:1.3rem; background:var(--color-gray-50); }
+  h3 { font-size:1.2rem; margin-bottom:.6rem; }
+  a { color:var(--color-primary); text-decoration:underline; }
+  p { line-height:1.6; }
+</style>

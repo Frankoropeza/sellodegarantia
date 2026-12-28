@@ -1,6 +1,6 @@
 ---
 title: "Sello Liso Transparente PVC — Termoencogible Cristal"
-description: "Sello de garantía de PVC termoencogible transparente cristal. Evidencia apertura sin afectar la presentación del envase. Calibres 40-60 micras, diámetros."
+description: "Sello de garantía de PVC termoencogible transparente cristal. Evidencia apertura sin afectar la presentación del envase. Calibres de 40 a 60 micras."
 categoria: "sellos-de-garantia"
 subcategoria: "liso-transparente"
 imagen: "/img/productos/sello-liso-transparente-pvc.avif"

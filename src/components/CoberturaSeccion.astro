@@ -1,0 +1,26 @@
+---
+import SectionHeading from './SectionHeading.astro';
+---
+<section class="section" id="cobertura"><div class="container">
+  <SectionHeading eyebrow="Cobertura" title="Entregas en CDMX y envíos a los 32 estados" body={[
+    'Los pedidos salen de la planta de Iztapalapa. En la Ciudad de México y la zona metropolitana ofrecemos entrega directa.',
+    'Al interior de la República enviamos por paquetería y transporte de carga. Al cotizar, indique la localidad, el volumen y la presentación de su pedido.',
+  ]} />
+  <div class="zonas">
+    <article><h3>Ciudad de México y zona metropolitana</h3>
+      <p>Comparta la dirección de su planta o área de recepción para consultar la entrega directa con el equipo de ventas.</p>
+      <a href="/contacto/">Contacto con la planta en Iztapalapa</a>
+    </article>
+    <article><h3>Interior de la república</h3>
+      <p>Incluya el destino al solicitar precio para sus piezas o rollos. Así podrá revisar la opción de envío junto con las condiciones del pedido.</p>
+      <a href="/cotizar/">Cotización de producto y envío</a>
+    </article>
+  </div>
+</div></section>
+<style>
+  .zonas { display:grid; gap:1rem; }
+  article { padding:1.5rem; border-top:3px solid var(--color-primary); background:var(--color-gray-50); }
+  p { margin:.75rem 0; }
+  a { color:var(--color-primary); font-weight:700; text-decoration:underline; }
+  @media(min-width:45rem) { .zonas { grid-template-columns:1fr 1fr; } }
+</style>

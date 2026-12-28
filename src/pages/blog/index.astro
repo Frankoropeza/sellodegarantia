@@ -1,9 +1,14 @@
 ---
+import { metaFor } from '../../config/metas';
+import { getCollection } from 'astro:content';
+import BlogListing from '../../components/BlogListing.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import Hero from '../../components/Hero.astro';
+import SectionMenu from '../../components/SectionMenu.astro';
+import FAQWithContact from '../../components/FAQWithContact.astro';
 import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
-import { SITE_NAME, SITE_URL } from '../../lib/config';
+import { SITE_NAME, SITE_URL } from '../../config/site';
 
 const title = 'Blog de Sellos de Garantía PVC | Guías Técnicas y Noticias';
 const description = 'Guías técnicas sobre película PVC termoencogible, calibres, normativas COFEPRIS y más. Fabricante con 28 años. Sello de Garantía.';
@@ -52,6 +57,14 @@ const articles = [
   }
 ];
 
+const entries = await getCollection('blog');
+for (const { id, data } of entries.sort((a,b) => a.id.localeCompare(b.id))) {
+  if (!articles.some(a => a.slug === id)) articles.push({
+    slug:id, title:data.title, image:data.heroImage, imageAlt:data.heroImageAlt || data.title,
+    category:data.category, description:'',
+  });
+}
+
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -66,7 +79,7 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 2,
       name: 'Blog',
-      item: `${SITE_URL}blog/`
+      item: `${SITE_URL}/blog/`
     }
   ]
 };
@@ -83,7 +96,7 @@ const collectionSchema = {
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE_URL}img/logo.avif`
+      url: `${SITE_URL}/img/logo.avif`
     }
   },
   mainEntity: {
@@ -91,10 +104,10 @@ const collectionSchema = {
     itemListElement: articles.map((article, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: `${SITE_URL}blog/${article.slug}/`,
+      url: `${SITE_URL}/blog/${article.slug}/`,
       name: article.title,
-      description: article.description,
-      image: `${SITE_URL}${article.image.replace(/^\//, '')}`
+      description: metaFor(`/blog/${article.slug}/`).description,
+      image: `${SITE_URL}${article.image}`
     }))
   }
 };
@@ -102,239 +115,31 @@ const collectionSchema = {
 const structuredData = [breadcrumbSchema, collectionSchema];
 ---
 
-<Base
+<Base faqEnContenido breadcrumbs={[{text:'Inicio',href:'/'},{text:'Blog'}]}
   title={title}
   description={description}
   canonical={canonical}
   structuredData={structuredData}
 >
-  <Header />
-  
-  <main>
-    <!-- Hero Section -->
-    <section class="blog-hero">
-      <div class="container">
-        <div class="blog-hero__content">
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="/" class="breadcrumb__link">Inicio</a>
-            <span class="breadcrumb__separator">/</span>
-            <span class="breadcrumb__current">Blog</span>
-          </nav>
-          
-          <h1 class="blog-hero__title">Blog Técnico: Todo sobre Película PVC y Sellos de Garantía</h1>
-          <p class="blog-hero__subtitle">Guías prácticas, normativas y casos reales de fabricación con 28 años de experiencia</p>
-        </div>
-      </div>
-    </section>
 
-    <!-- Articles Grid -->
-    <section class="blog-articles">
-      <div class="container">
-        <div class="articles-grid">
-          {articles.map((article) => (
-            <article class="article-card">
-              <div class="article-card__image-wrapper">
-                <img
-                  src={article.image}
-                  alt={article.imageAlt}
-                  class="article-card__image"
-                  loading="lazy"
-                  decoding="async"
-                  width="400"
-                  height="240"
-                />
-              </div>
-              
-              <div class="article-card__content">
-                <span class="article-card__category">{article.category}</span>
-                <h2 class="article-card__title">{article.title}</h2>
-                <p class="article-card__description">{article.description}</p>
-                
-                <a href={`/blog/${article.slug}/`} class="article-card__link">
-                  {article.title} →
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
+  <Hero badge="Blog técnico" title="Guías sobre película PVC" accent="y sellos de garantía"
+    subtitle="Guías prácticas, normativas y casos de fabricación con 28 años de experiencia."
+    descRight={['Consulte las comparaciones entre mangas retráctiles y etiquetas adhesivas antes de elegir una presentación para su envase.', 'Las guías de calibre y cálculo de película explican cómo relacionar las medidas del envase con la cantidad de material.']}
+    primaryCta={{text:'Artículos técnicos',href:'#articulos'}} />
+  <SectionMenu />
+  <BlogListing>
+    {articles.map(article => <li><CategoryCard title={article.title} subtitle={article.description}
+      href={`/blog/${article.slug}/`} image={article.image} alt={article.imageAlt} eyebrow={article.category} /></li>)}
+  </BlogListing>
     <!-- CTA Banner -->
     <CtaBanner
       title="¿Busca un fabricante de sellos de garantía?"
       subtitle="Cotización en menos de 24 horas. Muestras sin costo."
-      btnText="Cotizar Ahora"
+      btnText="Cotización de película PVC"
       btnHref="/cotizar/"
       variant="accent"
     />
-  </main>
+  <FAQWithContact />
+  <SectionMenu />
 
-  <Footer />
 </Base>
-
-<style>
-  .blog-hero {
-    padding: var(--space-12) 0;
-    background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary-lighter) 100%);
-  }
-
-  .blog-hero__content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--font-size-sm);
-    color: var(--color-gray-600);
-  }
-
-  .breadcrumb__link {
-    color: var(--color-primary);
-    text-decoration: none;
-    transition: opacity 0.2s ease;
-  }
-
-  .breadcrumb__link:hover {
-    opacity: 0.7;
-  }
-
-  .breadcrumb__separator {
-    color: var(--color-gray-400);
-  }
-
-  .breadcrumb__current {
-    color: var(--color-gray-700);
-    font-weight: var(--font-weight-500);
-  }
-
-  .blog-hero__title {
-    font-size: var(--font-size-4xl);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-primary);
-    margin: 0;
-    line-height: 1.2;
-  }
-
-  .blog-hero__subtitle {
-    font-size: var(--font-size-lg);
-    color: var(--color-gray-700);
-    margin: 0;
-    max-width: 600px;
-  }
-
-  @media (max-width: 768px) {
-    .blog-hero {
-      padding: var(--space-8) 0;
-    }
-
-    .blog-hero__title {
-      font-size: var(--font-size-3xl);
-    }
-
-    .blog-hero__subtitle {
-      font-size: var(--font-size-base);
-    }
-  }
-
-  .blog-articles {
-    padding: var(--space-12) 0;
-  }
-
-  .articles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: var(--space-6);
-  }
-
-  .article-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--color-white);
-    border: 1px solid var(--color-gray-200);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
-  }
-
-  .article-card:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    transform: translateY(-4px);
-  }
-
-  .article-card__image-wrapper {
-    overflow: hidden;
-    height: 200px;
-    background: var(--color-gray-100);
-  }
-
-  .article-card__image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.3s ease;
-  }
-
-  .article-card:hover .article-card__image {
-    transform: scale(1.05);
-  }
-
-  .article-card__content {
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-4);
-    flex-grow: 1;
-  }
-
-  .article-card__category {
-    display: inline-block;
-    width: fit-content;
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-600);
-    text-transform: uppercase;
-    color: var(--color-primary);
-    background: var(--color-primary-light);
-    padding: 4px 8px;
-    border-radius: 4px;
-    margin-bottom: var(--space-2);
-  }
-
-  .article-card__title {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-gray-900);
-    margin: 0 0 var(--space-2) 0;
-    line-height: 1.4;
-    flex-grow: 1;
-  }
-
-  .article-card__description {
-    font-size: var(--font-size-sm);
-    color: var(--color-gray-600);
-    margin: 0 0 var(--space-3) 0;
-    line-height: 1.6;
-  }
-
-  .article-card__link {
-    display: inline-block;
-    color: var(--color-primary);
-    text-decoration: none;
-    font-weight: var(--font-weight-600);
-    font-size: var(--font-size-sm);
-    transition: color 0.2s ease;
-  }
-
-  .article-card__link:hover {
-    color: var(--color-primary-dark);
-  }
-
-  @media (max-width: 768px) {
-    .articles-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

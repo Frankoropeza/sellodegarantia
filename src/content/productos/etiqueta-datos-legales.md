@@ -1,6 +1,6 @@
 ---
 title: "Etiqueta Retráctil con Datos Legales y NOM"
-description: "Etiqueta de PVC termoencogible con información normativa completa: NOM-051, NOM-073, COFEPRIS, código de barras EAN-13, QR y tabla nutrimental. Alta."
+description: "Etiqueta de PVC termoencogible con información normativa completa: NOM-051, NOM-073, COFEPRIS, código de barras EAN-13, QR y tabla nutrimental."
 categoria: "etiquetas-impresas"
 subcategoria: "datos-legales"
 imagen: "/img/productos/etiqueta-datos-legales-pvc.avif"

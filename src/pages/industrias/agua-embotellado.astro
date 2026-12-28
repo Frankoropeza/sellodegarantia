@@ -1,18 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
-import TopBar from '../../components/TopBar.astro';
-import Header from '../../components/Header.astro';
+import SectionMenu from '../../components/SectionMenu.astro';
 import Hero from '../../components/Hero.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
-import FaqSection from '../../components/FaqSection.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import Footer from '../../components/Footer.astro';
-import WhatsAppBubble from '../../components/WhatsAppBubble.astro';
+import FAQWithContact from '../../components/FAQWithContact.astro';
 
-import { SITE_NAME } from '../../lib/config';
-import { organizationSchema, localBusinessSchema, serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/seo';
+import { organizationSchema, localBusinessSchema, serviceSchema, breadcrumbSchema } from '../../lib/seo';
 
 const breadcrumbs = [
   { text: 'Inicio', href: '/' },
@@ -83,50 +78,41 @@ const structuredData = [
     url: '/industrias/agua-embotellado/',
     category: 'Sellos para Agua Embotellada',
   }),
-  faqSchema(faqs),
   breadcrumbSchema(breadcrumbs),
 ];
 ---
 
-<Base
+<Base faqEnContenido faqItems={faqs} breadcrumbs={breadcrumbs}
   title="Sellos para Garrafón de Agua Purificada"
   description="Sellos de garantía para garrafones 20L y botellas de agua. PVC alta resistencia, calibre 60-80 micras. Fabricante directo 28 años. Envíos nacionales."
   structuredData={structuredData}
 >
-  <TopBar />
-  <Header />
-
-  <Breadcrumb items={breadcrumbs} />
 
   <Hero
     badge="Agua y Embotellado"
-    title="¿Qué sellos de garantía usan las purificadoras de agua?"
-    description="Fabricamos sellos de PVC termoencogible de alta resistencia para garrafones de 20L, botellas PET y presentaciones de agua purificada. Calibres 60-80 micras que resisten transporte y reparto a domicilio."
-    primaryCta={{ text: 'Cotizar Sellos para Agua', href: '/cotizar/' }}
-    secondaryCta={{ text: 'Pedir Muestras Gratis', href: '/contacto/' }}
+    title="¿Qué sellos de garantía usan"
+    accent="las purificadoras de agua?"
+    subtitle="Fabricamos sellos de PVC termoencogible de alta resistencia para garrafones de 20L, botellas PET y presentaciones de agua purificada. Calibres 60-80 micras que resisten transporte y reparto a domicilio."
+    primaryCta={{ text: 'Cotización de sellos para agua', href: '/cotizar/' }}
+    secondaryCta={{ text: 'Muestras sin costo', href: '/contacto/' }}
     metrics={[
       { value: '60-80', label: 'Micras' },
       { value: '20L', label: 'Garrafón' },
       { value: '6', label: 'Tintas' },
       { value: '5K', label: 'Mín. pzas' },
     ]}
-  >
-    <Fragment slot="hero-seo">
-      <div class="hero-seo">
-        <p class="hero-seo__text">
-          Las purificadoras de agua en México necesitan sellos de garantía que resistan el manejo brusco del reparto a domicilio. Un sello débil en un garrafón de 20 litros se rompe durante el transporte, generando devoluciones y desconfianza. En Sello de Garantía fabricamos bandas termoencogibles de PVC en calibre 60-80 micras diseñadas para garrafones PET y policarbonato.
-        </p>
-        <p class="hero-seo__text">
-          Ofrecemos sellos lisos y sellos impresos con el logotipo de su purificadora, teléfono, dirección y datos de NOM. Nuestros sellos para garrafón se aplican con túnel de calor (que también fabricamos) y resisten apilamiento, golpes y condiciones de transporte. Tumipack México SA de CV atiende purificadoras en los 32 estados con programas de entrega semanal.
-        </p>
-      </div>
-    </Fragment>
-  </Hero>
+    descRight={[
+      "Las purificadoras de agua en México necesitan sellos de garantía que resistan el manejo brusco del reparto a domicilio. Un sello débil en un garrafón de 20 litros se rompe durante el transporte, generando devoluciones y desconfianza. En Sello de Garantía fabricamos bandas termoencogibles de PVC en calibre 60-80 micras diseñadas para garrafones PET y policarbonato.",
+      "Ofrecemos sellos lisos y sellos impresos con el logotipo de su purificadora, teléfono, dirección y datos de NOM. Nuestros sellos para garrafón se aplican con túnel de calor (que también fabricamos) y resisten apilamiento, golpes y condiciones de transporte. Tumipack México SA de CV atiende purificadoras en los 32 estados con programas de entrega semanal.",
+    ]}
+  />
+
+  <SectionMenu />
 
   <CtaBanner
     title="¿Busca sellos para su purificadora?"
     subtitle="Muestras sin costo. Precios por volumen para producción continua."
-    btnText="Solicitar Cotización"
+    btnText="Cotización de película PVC"
     btnHref="/cotizar/"
     variant="accent"
   />
@@ -138,7 +124,7 @@ const structuredData = [
         title="¿Qué productos de PVC usan las purificadoras?"
         subtitle="Sellos de alta resistencia y maquinaria de aplicación para líneas de embotellado de agua."
       />
-      <div class="grid-2">
+      <div class="reticula">
         {productos.map((p) => (
           <ServiceCard
             title={p.title}
@@ -154,46 +140,26 @@ const structuredData = [
   <CtaBanner
     title="Fabricante directo de sellos para purificadoras"
     subtitle="28 años atendiendo la industria del agua embotellada."
-    btnText="Cotizar Ahora"
+    btnText="Cotización del proyecto"
     btnHref="/cotizar/"
     variant="primary"
   />
 
-  <section class="section" id="faq">
-    <div class="container">
-      <SectionHeader
-        badge="Preguntas Frecuentes"
+
+  <FAQWithContact items={faqs}
+        eyebrow="Preguntas Frecuentes"
         title="¿Qué preguntan las purificadoras de agua?"
-        subtitle="Dudas comunes sobre sellos para garrafón, resistencia, impresión y pedidos mínimos."
-      />
-    </div>
-    <FaqSection items={faqs} />
-  </section>
+        desc="Dudas comunes sobre sellos para garrafón, resistencia, impresión y pedidos mínimos."
+  />
 
   <CtaBanner
     title="Proteja sus garrafones con el sello correcto"
     subtitle="Alta resistencia, impresión con su marca, entrega nacional."
-    btnText="Contactar Ahora"
+    btnText="Contacto con la planta"
     btnHref="/contacto/"
     variant="accent"
   />
 
-  <Footer />
-  <WhatsAppBubble />
-</Base>
+  <SectionMenu label="Otras secciones del sitio" />
 
-<style>
-  .hero-seo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-  .hero-seo__text {
-    background: rgba(255, 255, 255, 0.08);
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-relaxed);
-    color: rgba(255, 255, 255, 0.88);
-  }
-</style>
+</Base>

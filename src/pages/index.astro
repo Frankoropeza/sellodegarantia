@@ -1,19 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import TopBar from '../components/TopBar.astro';
-import Header from '../components/Header.astro';
+import SectionMenu from '../components/SectionMenu.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CatalogoFichas from '../components/CatalogoFichas.astro';
+import CatalogoDetalle from '../components/CatalogoDetalle.astro';
+import ServiciosSeccion from '../components/ServiciosSeccion.astro';
+import PorQueElegirnos from '../components/PorQueElegirnos.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CoberturaSeccion from '../components/CoberturaSeccion.astro';
+import ContenidoSeo from '../components/ContenidoSeo.astro';
+import Img from '../components/Img.astro';
 import Hero from '../components/Hero.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import CategoryCard from '../components/CategoryCard.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import IndustryCard from '../components/IndustryCard.astro';
-import CtaBanner from '../components/CtaBanner.astro';
-import FaqSection from '../components/FaqSection.astro';
-import Footer from '../components/Footer.astro';
-import WhatsAppBubble from '../components/WhatsAppBubble.astro';
+import FAQWithContact from '../components/FAQWithContact.astro';
 
-import { SITE_NAME, CATEGORIES, INDUSTRIES } from '../lib/config';
-import { organizationSchema, localBusinessSchema, webSiteSchema, faqSchema } from '../lib/seo';
+import { NAV_LINKS as NAV } from '../config/site';
+import { organizationSchema, localBusinessSchema, webSiteSchema } from '../lib/seo';
 
 const faqs = [
   {
@@ -50,32 +51,37 @@ const structuredData = [
   organizationSchema(),
   localBusinessSchema(),
   webSiteSchema(true),
-  faqSchema(faqs),
+];
+
+const menu = NAV.filter(item => !['/', '/contacto/'].includes(item.href));
+const guias = [
+  {href:'/blog/calcular-cantidad-pelicula-pvc/', title:'Cálculo de película PVC para producción', texto:'Prepare las medidas de su envase y el volumen de piezas para estimar el consumo de película.', imagen:'/img/blog/calcular-pelicula-pvc-produccion.avif'},
+  {href:'/blog/como-elegir-calibre-pelicula-pvc/', title:'Elección del calibre de película PVC', texto:'Revise cómo influyen la geometría del envase y el proceso de aplicación en la elección del calibre.', imagen:'/img/blog/calibres-pelicula-pvc-40-50-60-80-micras.avif'},
+  {href:'/blog/mantenimiento-tunel-calor-industrial/', title:'Mantenimiento del túnel de calor', texto:'Identifique los puntos de revisión del equipo que contrae la película alrededor de su envase.', imagen:'/img/blog/mantenimiento-tunel-calor.avif'},
 ];
 
 const features = [
-  { title: 'Planta propia en CDMX', description: 'Fabricación directa en nuestra planta de Iztapalapa. Sin intermediarios, sin sobreprecios. Usted trata directamente con el fabricante.' },
-  { title: 'Fabricación a la medida de su envase', description: 'Cada sello, manga y etiqueta se manufactura según las dimensiones exactas de su envase. No vendemos medidas genéricas.' },
-  { title: 'Impresión rotograbado a 6 tintas', description: 'Alta definición en hasta 6 colores. Logotipos, textos legales, códigos de barras — todo en una sola película.' },
-  { title: 'Maquinaria de aplicación incluida', description: 'Fabricamos túneles de calor y aplicadoras. Le equipamos la línea completa: película + maquinaria + servicio técnico.' },
-  { title: 'Envíos a los 32 estados', description: 'Cobertura nacional por paquetería y transporte de carga. Entrega directa en CDMX y zona metropolitana.' },
-  { title: '28 años en el mercado', description: 'Desde 1998 fabricando película termoencogible para farmacéutica, alimentos, bebidas, gas y más sectores industriales.' },
+  { href: '/nosotros/', title: 'Planta propia en CDMX', description: 'Fabricación directa en nuestra planta de Iztapalapa. Sin intermediarios, sin sobreprecios. Usted trata directamente con el fabricante.' },
+  { href: '/productos/sellos-de-garantia/', title: 'Fabricación a la medida de su envase', description: 'Cada sello, manga y etiqueta se manufactura según las dimensiones exactas de su envase. No vendemos medidas genéricas.' },
+  { href: '/productos/etiquetas-impresas/', title: 'Impresión rotograbado a 6 tintas', description: 'Alta definición en hasta 6 colores. Logotipos, textos legales, códigos de barras — todo en una sola película.' },
+  { href: '/productos/maquinaria-de-aplicacion/', title: 'Maquinaria de aplicación incluida', description: 'Fabricamos túneles de calor y aplicadoras. Le equipamos la línea completa: película + maquinaria + servicio técnico.' },
+  { href: '#cobertura', title: 'Envíos a los 32 estados', description: 'Cobertura nacional por paquetería y transporte de carga. Entrega directa en CDMX y zona metropolitana.' },
+  { href: '/nosotros/', title: '28 años en el mercado', description: 'Desde 1998 fabricando película termoencogible para farmacéutica, alimentos, bebidas, gas y más sectores industriales.' },
 ];
 ---
 
-<Base
+<Base faqEnContenido faqItems={faqs}
   title="Sellos de Garantía PVC — Fabricante Película Termoencogible"
   description="Sellos de garantía y película PVC termoencogible. Impresión 6 tintas, fabricación a medida, cobertura nacional. 28 años."
   structuredData={structuredData}
 >
-  <TopBar />
-  <Header />
 
   <Hero
     badge="Fabricantes desde 1998"
-    title="El sello correcto evita 28 años de problemas"
-    description="Desde 1998 fabricamos película PVC termoencogible que protege productos farmacéuticos, alimentos, bebidas y más. Hacemos sellos a medida exacta de tu envase. Impresión a 6 colores. Planta propia en CDMX. Enviamos a los 32 estados."
-    primaryCta={{ text: 'Solicitar Cotización', href: '/cotizar/' }}
+    title="Sellos de garantía"
+    accent="de PVC termoencogible"
+    subtitle="Fabricamos sellos a la medida de su envase en nuestra planta de CDMX. Elija película lisa o impresa a seis colores para su línea de empaque."
+    primaryCta={{ text: 'Cotización de sellos de garantía', href: '/cotizar/' }}
     secondaryCta={{ text: 'Catálogo de productos', href: '/productos/' }}
     metrics={[
       { value: '28', label: 'Años' },
@@ -83,167 +89,51 @@ const features = [
       { value: '4', label: 'Calibres' },
       { value: '32', label: 'Estados' },
     ]}
-  >
-    <Fragment slot="hero-seo">
-      <div class="hero-seo">
-        <p class="hero-seo__text">
-          El sello de tu botella de medicamento, agua, vino o alimento es más importante de lo que crees. Un sello deficiente = falsificación, contaminación, cliente enojado, observación regulatoria. Un sello bueno = inviolabilidad garantizada, cero problemas.
-        </p>
-        <p class="hero-seo__text">
-          Desde 1998 fabricamos película PVC termoencogible que hace eso: proteger. Trabajamos con calibres de 40, 50, 60 y 80 micras. Impresión rotograbado a 6 colores para tu logotipo, datos legales, código de barras — todo sin sacrificar calidad. Planta propia en CDMX. Precios de fábrica. Enviamos a los 32 estados.
-        </p>
-      </div>
-    </Fragment>
-  </Hero>
-
-  <!-- CTA Post-Hero -->
-  <CtaBanner
-    title="¿Busca un fabricante de sellos de garantía?"
-    subtitle="Cotización en menos de 24 horas. Muestras sin costo."
-    btnText="Cotizar Ahora"
-    btnHref="/cotizar/"
-    variant="accent"
+    descRight={[
+      "El sello de su botella de medicamento, agua, vino o alimento permite reconocer un envase abierto. Una banda alrededor de la tapa deja a la vista cualquier rotura antes de que el producto llegue a manos de quien lo consume.",
+      "Desde 1998 fabricamos película PVC termoencogible que hace eso: proteger. Trabajamos con calibres de 40, 50, 60 y 80 micras. Impresión rotograbado a 6 colores para su logotipo, datos legales, código de barras — todo sin sacrificar calidad. Planta propia en CDMX. Precios de fábrica. Enviamos a los 32 estados.",
+    ]}
   />
 
-  <!-- Products Section -->
-  <section class="section" id="productos">
-    <div class="container">
-      <SectionHeader
-        badge="Productos"
-        title="¿Qué productos de PVC termoencogible fabricamos?"
-        subtitle="Fabricamos película de PVC termoencogible en 6 líneas de producto: sellos de garantía, mangas retráctiles, etiquetas impresas, preformas, película en rollo y maquinaria. Todo hecho a medida en nuestra planta de Iztapalapa."
-      />
-      <div class="grid-3">
-        {CATEGORIES.map((cat) => (
-          <CategoryCard
-            title={cat.title}
-            subtitle={cat.subtitle}
-            href={`/productos/${cat.slug}/`}
-            image={cat.image}
-            subcategories={cat.subcategories}
-          />
-        ))}
-      </div>
-    </div>
-  </section>
+  <SectionMenu items={menu} />
+  <CatalogoFichas />
+  <CatalogoDetalle />
+  <ServiciosSeccion home />
+  <PorQueElegirnos items={features} />
+  <ProcessSteps />
+  <CoberturaSeccion />
+  <ContenidoSeo />
 
-  <!-- Industries Section -->
-  <section class="section" style="background: var(--color-gray-50);" id="industrias">
-    <div class="container">
-      <SectionHeader
-        badge="Industrias"
-        title="¿Para qué industrias fabricamos sellos de garantía?"
-        subtitle="Atendemos 8 sectores industriales con requerimientos específicos de sellado, calibre y resistencia. Llevamos 28 años fabricando para farmacéutica, alimentos, agua, vinos, productos naturales, gas, papelería y juguetes."
-      />
-      <div class="grid-4">
-        {INDUSTRIES.slice(0, 8).map((ind) => (
-          <IndustryCard
-            title={ind.name}
-            description={ind.description}
-            href={ind.href}
-            image={ind.image}
-          />
-        ))}
-      </div>
+  <section class="section" id="articulos"><div class="container">
+    <SectionHeading eyebrow="Artículos" title="Guías para su línea de empaque" body={[
+      'Antes de comprar material, revise las medidas del envase, la presentación y el volumen previsto. Las guías de calibre y consumo le ayudan a preparar esos datos.',
+      'Si ya aplica la película en planta, encontrará también una guía para revisar el túnel de calor que utiliza su línea.',
+    ]} />
+    <div class="reticula">
+      {guias.map(g => <article class="guia">
+        <Img src={g.imagen} alt={g.title} uso="tarjeta" />
+        <h3><a href={g.href}>{g.title}</a></h3>
+        <p>{g.texto}</p>
+      </article>)}
     </div>
-  </section>
-
-  <!-- Why Choose Us -->
-  <section class="section" id="ventajas">
-    <div class="container">
-      <SectionHeader
-        badge="¿Por qué elegirnos?"
-        title="¿Por qué elegir un fabricante directo de sellos?"
-        subtitle="Comprar directo al fabricante elimina intermediarios y reduce costos. En Sello de Garantía cada pieza sale de nuestra planta en Iztapalapa: controlamos materiales, impresión rotograbado, corte y entrega a los 32 estados."
-      />
-      <div class="trust-grid">
-        {features.map((f) => (
-          <div class="trust-item">
-            <h3 class="trust-item__title">{f.title}</h3>
-            <p class="trust-item__desc">{f.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA Banner -->
-  <CtaBanner
-    title="¿Necesita sellos de garantía para su producto?"
-    subtitle="Cotice sin compromiso. Le respondemos el mismo día."
-    btnText="Solicitar Cotización"
-    btnHref="/cotizar/"
-    variant="accent"
-  />
+    <a class="guias-todas" href="/blog/">Artículos sobre película PVC</a>
+  </div></section>
 
   <!-- FAQ -->
-  <section class="section" id="faq">
-    <div class="container">
-      <SectionHeader
-        badge="Preguntas Frecuentes"
+  <FAQWithContact items={faqs}
+        eyebrow="Preguntas Frecuentes"
         title="Lo Que Nuestros Clientes Preguntan"
-        subtitle="Las dudas más comunes sobre nuestros sellos, mangas, impresión y tiempos de entrega."
-      />
-    </div>
-    <FaqSection items={faqs} />
-  </section>
-
-  <!-- CTA Pre-Footer -->
-  <CtaBanner
-    title="Listo para proteger su producto"
-    subtitle="28 años de experiencia respaldan cada sello que fabricamos. Hablemos de su proyecto."
-    btnText="Contactar Ahora"
-    btnHref="/contacto/"
-    variant="primary"
+        desc="Las dudas más comunes sobre nuestros sellos, mangas, impresión y tiempos de entrega."
   />
 
-  <Footer />
-  <WhatsAppBubble />
+
+
 </Base>
 
 <style>
-  .hero-seo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-  .hero-seo__text {
-    background: rgba(255, 255, 255, 0.08);
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-relaxed);
-    color: rgba(255, 255, 255, 0.88);
-  }
-  .trust-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
-  @media (min-width: 640px) {
-    .trust-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (min-width: 900px) {
-    .trust-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  .trust-item {
-    padding: var(--space-5) var(--space-6);
-    border-left: 3px solid var(--color-primary, #0047AB);
-    background: var(--color-gray-50, #F8FAFC);
-    border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  }
-  .trust-item__title {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-gray-900);
-    margin-bottom: 0.25rem;
-  }
-  .trust-item__desc {
-    font-size: var(--font-size-sm);
-    color: var(--color-gray-600);
-    line-height: var(--line-height-relaxed);
-  }
-  .faq-list {
-    max-width: 800px;
-  }
+  .guia { border-top:2px solid var(--color-primary); padding-top:.75rem; }
+  .guia :global(img) { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
+  .guia h3 { margin:1rem 0 .5rem; }
+  .guia a,.guias-todas { color:var(--color-primary); text-decoration:underline; }
+  .guias-todas { display:inline-block; margin-top:1.25rem; font-weight:700; }
 </style>

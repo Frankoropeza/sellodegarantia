@@ -1,56 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import TopBar from '../components/TopBar.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Breadcrumb from '../components/Breadcrumb.astro';
-import Footer from '../components/Footer.astro';
-import WhatsAppBubble from '../components/WhatsAppBubble.astro';
 
-import { SITE_NAME, PHONE, PHONE_HREF, WHATSAPP_HREF, WHATSAPP, EMAIL, CATEGORIES } from '../lib/config';
+import { PHONE, PHONE_HREF, WHATSAPP_HREF, WHATSAPP, CATEGORIES } from '../config/site';
 import { localBusinessSchema, breadcrumbSchema } from '../lib/seo';
 ---
 
-<Base
+<Base faqTitle="Preguntas para preparar su cotización" breadcrumbs={[
+      { text: 'Inicio', href: '/' },
+      { text: 'Cotización del producto', href: '/cotizar/' },
+    ]}
   title="Cotizar Sellos de Garantía y Película PVC"
   description="Solicite cotización de sellos de garantía, mangas retráctiles, etiquetas impresas y película de PVC termoencogible. Respuesta el mismo día hábil."
-  structuredData={[localBusinessSchema(), breadcrumbSchema([{ text: 'Inicio', href: '/' }, { text: 'Cotizar', href: '/cotizar/' }])]}
+  structuredData={[localBusinessSchema(), breadcrumbSchema([{ text: 'Inicio', href: '/' }, { text: 'Cotización del producto', href: '/cotizar/' }])]}
 >
-  <TopBar />
-  <Header />
 
   <Hero
     badge="Cotización sin compromiso"
-    title="Cotice Su Proyecto de Sellado y Empaque"
-    description="Llene el formulario con los datos de su proyecto. Nuestro equipo comercial le envía cotización el mismo día hábil. También puede cotizar por teléfono o WhatsApp."
-    primaryCta={{ text: 'WhatsApp Directo', href: WHATSAPP_HREF }}
-    secondaryCta={{ text: 'Llamar Ahora', href: PHONE_HREF }}
-  >
-    <Fragment slot="hero-seo">
-      <div class="hero-seo">
-        <p class="hero-seo__text">
-          Para cotizar necesitamos algunos datos básicos: tipo de producto (sello, manga, etiqueta, preforma o rollo), medidas del envase o diámetro de boca, si requiere impresión, cantidad aproximada y datos de contacto. Con esa información le enviamos precio unitario, precio por millar y tiempo de entrega.
-        </p>
-        <p class="hero-seo__text">
-          Si no tiene claro qué producto necesita, no hay problema. Mándenos una foto de su envase o del sello que actualmente usa y le asesoramos. Nuestro equipo técnico le recomienda calibre, tipo de material y método de aplicación según su línea de producción.
-        </p>
-      </div>
-    </Fragment>
-  </Hero>
-
-  <div class="container">
-    <Breadcrumb items={[
-      { text: 'Inicio', href: '/' },
-      { text: 'Cotizar', href: '/cotizar/' },
-    ]} />
-  </div>
+    title="Cotice Su Proyecto"
+    accent="de sellado y empaque"
+    subtitle="Llene el formulario con los datos de su proyecto. Nuestro equipo comercial le envía cotización el mismo día hábil. También puede cotizar por teléfono o WhatsApp."
+    primaryCta={{ text: 'Cotización por WhatsApp', href: WHATSAPP_HREF }}
+    secondaryCta={{ text: 'Teléfono de ventas', href: PHONE_HREF }}
+    descRight={[
+      "Para cotizar necesitamos algunos datos básicos: tipo de producto (sello, manga, etiqueta, preforma o rollo), medidas del envase o diámetro de boca, si requiere impresión, cantidad aproximada y datos de contacto. Con esa información le enviamos precio unitario, precio por millar y tiempo de entrega.",
+      "Si no tiene claro qué producto necesita, no hay problema. Mándenos una foto de su envase o del sello que actualmente usa y le asesoramos. Nuestro equipo técnico le recomienda calibre, tipo de material y método de aplicación según su línea de producción.",
+    ]}
+  />
 
   <section class="section">
     <div class="container">
       <div class="quote-grid">
         <!-- Form -->
-        <form class="quote-form" id="cotizar-form">
-          <h2 class="quote-form__heading">Formulario de Cotización</h2>
+        <form class="quote-form" id="cotizar-form" data-whatsapp={WHATSAPP}>
+          <h2 class="quote-form__heading">Formulario de cotización</h2>
           <p class="quote-form__intro">Todos los campos marcados con * son obligatorios. Respuesta en menos de 24 horas hábiles.</p>
 
           <div class="form-group">
@@ -151,7 +134,7 @@ import { localBusinessSchema, breadcrumbSchema } from '../lib/seo';
           </div>
 
           <div class="quote-aside__card">
-            <h3>Tiempos de Respuesta</h3>
+            <h3>Tiempos de respuesta</h3>
             <ul class="quote-aside__list">
               <li><strong>Cotización:</strong> mismo día hábil</li>
               <li><strong>Sellos lisos:</strong> 3-5 días hábiles</li>
@@ -164,54 +147,22 @@ import { localBusinessSchema, breadcrumbSchema } from '../lib/seo';
     </div>
   </section>
 
-  <Footer />
-  <WhatsAppBubble />
-
-  <script is:inline define:vars={{ WHATSAPP }}>
-    document.getElementById('cotizar-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      var f = e.target;
-      var nombre = f.querySelector('#nombre').value;
-      var empresa = f.querySelector('#empresa').value;
-      var email = f.querySelector('#email').value;
-      var telefono = f.querySelector('#telefono').value;
-      var producto = f.querySelector('#producto').value;
-      var cantidad = f.querySelector('#cantidad').value;
-      var calibre = f.querySelector('#calibre').value;
-      var impresion = f.querySelector('#impresion').value;
-      var descripcion = f.querySelector('#descripcion').value;
-
-      var msg = 'Solicitud de Cotización\n\n';
-      msg += 'Nombre: ' + nombre + '\n';
-      if (empresa) msg += 'Empresa: ' + empresa + '\n';
-      msg += 'Email: ' + email + '\n';
-      msg += 'Teléfono: ' + telefono + '\n';
-      msg += 'Producto: ' + producto + '\n';
-      if (cantidad) msg += 'Cantidad: ' + cantidad + '\n';
-      if (calibre) msg += 'Calibre: ' + calibre + '\n';
-      msg += 'Impresión: ' + impresion + '\n';
-      if (descripcion) msg += 'Descripción: ' + descripcion + '\n';
-
-      var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
-      window.open(url, '_blank');
+  <script>
+    const form = document.querySelector<HTMLFormElement>('#cotizar-form');
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const fields = [['nombre','Nombre'], ['empresa','Empresa'], ['email','Email'], ['telefono','Teléfono'], ['producto','Producto'], ['cantidad','Cantidad'], ['calibre','Calibre'], ['impresion','Impresión'], ['descripcion','Descripción']];
+      const lines = fields.filter(([key]) => values.get(key)).map(([key,label]) => label + ': ' + values.get(key));
+      const url = new URL('https://wa.me/' + form.dataset.whatsapp);
+      url.searchParams.set('text', 'Solicitud de Cotización\n\n' + lines.join('\n'));
+      window.open(url.href, '_blank', 'noopener,noreferrer');
     });
   </script>
 </Base>
 
 <style>
-  .hero-seo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-  .hero-seo__text {
-    background: rgba(255, 255, 255, 0.08);
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-relaxed);
-    color: rgba(255, 255, 255, 0.88);
-  }
+
   .quote-grid {
     display: grid;
     grid-template-columns: 1fr;

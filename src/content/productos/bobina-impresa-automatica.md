@@ -1,6 +1,6 @@
 ---
 title: "Bobina Impresa para Máquinas Automáticas"
-description: "Bobinas de PVC con impresión rotograbado hasta 6 tintas para máquinas automáticas de sellado y aplicación de manga. Ancho y diámetro a especificación del."
+description: "Bobinas de PVC con impresión rotograbado hasta 6 tintas para máquinas automáticas de sellado y aplicación de manga. Ancho y diámetro a especificación del cliente."
 categoria: "pelicula-en-rollo"
 subcategoria: "bobinas-impresas"
 imagen: "/img/productos/bobina-impresa-automatica-pvc.avif"
@@ -31,7 +31,7 @@ specs:
   - label: "Diámetro exterior del rollo"
     value: "A especificación del equipo del cliente"
   - label: "Diámetro del core"
-    value: "76mm (3\") o 152mm (6\") — o a medida"
+    value: "76mm (3″) o 152mm (6″) — o a medida"
   - label: "Tipo de embobinado"
     value: "Exterior o interior según equipo"
   - label: "Temperatura de tintas"

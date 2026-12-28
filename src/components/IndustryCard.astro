@@ -1,4 +1,6 @@
 ---
+import { enOracion } from '../lib/titulos';
+import Img from './Img.astro';
 interface Props {
   title: string;
   description: string;
@@ -12,15 +14,14 @@ const { title, description, href, image } = Astro.props;
 <article class="industry-card">
   <div class="industry-card__image-wrapper">
     {image ? (
-      <img src={image} alt={title} class="industry-card__image" loading="lazy" decoding="async" width="640" height="360" />
+      <Img uso="tarjeta" src={image} alt={title} class="industry-card__image" />
     ) : (
       <div class="industry-card__image-placeholder"></div>
     )}
   </div>
   <div class="industry-card__body">
-    <h3 class="industry-card__title">{title}</h3>
+    <h3 class="industry-card__title"><a href={href}>{enOracion(title)}</a></h3>
     <p class="industry-card__desc">{description}</p>
-    <a href={href} class="industry-card__btn">{title}</a>
   </div>
 </article>
 
@@ -66,30 +67,11 @@ const { title, description, href, image } = Astro.props;
     margin: 0;
   }
   .industry-card__desc {
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     color: var(--color-gray-600, #475569);
     line-height: 1.55;
     flex: 1;
     margin: 0;
   }
-  .industry-card__btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    padding: 0.75rem 1rem;
-    margin-top: auto;
-    border-radius: 8px;
-    background: var(--color-accent, #FF6B00);
-    color: #fff;
-    text-align: center;
-    transition: background 0.2s;
-    box-shadow: 0 2px 4px rgba(255, 107, 0, 0.2);
-  }
-  .industry-card__btn:hover {
-    background: #e55f00;
-    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
-  }
+  .industry-card__title a { color:var(--color-primary); text-decoration:underline; }
 </style>

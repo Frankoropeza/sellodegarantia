@@ -1,6 +1,6 @@
 ---
 title: "Refacciones y Servicio Técnico de Sellado"
-description: "Refacciones originales y servicio técnico para túneles de calor, aplicadoras y pistolas de la línea Sello de Garantía. Mantenimiento preventivo y."
+description: "Refacciones originales y servicio técnico para túneles de calor, aplicadoras y pistolas de la línea Sello de Garantía. Mantenimiento preventivo."
 categoria: "maquinaria-de-aplicacion"
 subcategoria: "refacciones-servicio"
 imagen: "/img/productos/refacciones-servicio-tecnico.avif"

@@ -1,0 +1,85 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { CATEGORIES, CONTACT, productoEnRuta, telUrl, waUrl } from '../config/site';
+import { completarFaq, type Pregunta } from '../lib/faq';
+
+interface Props {
+  items?: Pregunta[];
+  title?: string;
+  desc?: string;
+  eyebrow?: string;
+}
+const {
+  items = [], title = 'Preguntas sobre su proyecto de empaque',
+  eyebrow = 'Preguntas frecuentes', desc,
+} = Astro.props;
+const productoFicha = productoEnRuta(Astro.url.pathname);
+const questions = completarFaq(items, Astro.url.pathname);
+---
+<section id="faq" class="section faq" data-fwc-modulo aria-labelledby="faq-title">
+  <div class="container">
+    <SectionHeading id="faq-title" {eyebrow} {title} {desc} />
+    <div class="faq-layout">
+      <div class="faq-list">
+        {questions.map(({ question, answer }) => <details class="faq__item faq-item">
+          <summary class="faq__q faq-item__q">{question}</summary>
+          <div class="faq__a faq-item__a"><p>{answer}</p></div>
+        </details>)}
+      </div>
+      <aside class="fwc__col-form faq-contact" aria-labelledby="faq-contact-title">
+        <h3 id="faq-contact-title">¿Tiene otra pregunta?</h3>
+        <p>Describa su envase o equipo para consultar a ventas por WhatsApp.</p>
+        <p><a href={telUrl()}>{CONTACT.phone}</a><br />{CONTACT.schedule.display}</p>
+        <form class="faq-form" action={waUrl()} method="get">
+          <label for="faq-name">Su nombre</label>
+          <input id="faq-name" name="nombre" autocomplete="name" required />
+          <label for="faq-product">Producto de interés</label>
+          <select id="faq-product" name="producto">
+            {productoFicha && <option selected value={productoFicha.name}>{productoFicha.name}</option>}
+            <option value="">Seleccione el producto</option>
+            {CATEGORIES.map(c => <option value={c.title}>{c.title}</option>)}
+            <option value="Otro producto">Otro producto</option>
+          </select>
+          <label for="faq-question">Su pregunta</label>
+          <textarea id="faq-question" name="text" rows="3" required></textarea>
+          <button type="submit">Enviar por WhatsApp</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('.faq-form')) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const url = new URL(form.action);
+      const name = String(data.get('nombre') || '').trim();
+      const product = data.get('producto');
+      const question = String(data.get('text') || '').trim();
+      url.searchParams.set('text', [`Hola, soy ${name}.`, product && `Me interesa: ${product}.`, question].filter(Boolean).join(' '));
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>
+<style>
+  .faq { background:var(--color-gray-50); }
+  .faq-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(17rem,1fr); gap:var(--space-fluid-24-64); align-items:start; }
+  .faq-list { border-top:2px solid var(--color-primary); }
+  .faq-item { border-bottom:1px solid var(--color-gray-300); }
+  .faq-item__q { font-weight:650; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.15rem .25rem; cursor:pointer; list-style:none; }
+  .faq-item__q::-webkit-details-marker { display:none; }
+  .faq-item__q::after { content:'+'; font-size:1.4rem; color:var(--color-primary); }
+  details[open] .faq-item__q::after { content:'−'; }
+  .faq-item__a { padding:0 1.75rem 1.2rem .25rem; line-height:1.65; }
+  .faq-contact { background:white; padding:var(--space-fluid-19-32); border-top:3px solid var(--color-accent); }
+  .faq-contact h3 { font-size:1.4rem; }
+  .faq-contact p { margin-top:.7rem; color:var(--color-gray-600); }
+  .faq-contact a { color:var(--color-primary); text-decoration:underline; }
+  .faq-form { display:grid; gap:.4rem; margin-top:1.2rem; }
+  .faq-form label { font-size:.9375rem; font-weight:650; margin-top:.4rem; }
+  .faq-form :is(input,select,textarea) { width:100%; min-width:0; min-height:44px; padding:.625rem; background:white; color:var(--color-gray-900); border:1px solid var(--color-gray-600); border-radius:.25rem; font:inherit; }
+  .faq-form textarea { field-sizing:content; resize:vertical; }
+  .faq-form button { margin-top:.5rem; border:0; border-radius:var(--radius-md); cursor:pointer; padding:.875rem 1rem; font:inherit; font-weight:700; background:var(--color-primary); color:white; }
+  @media(max-width:48rem) { .faq-layout { grid-template-columns:1fr; } }
+</style>

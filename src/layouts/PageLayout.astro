@@ -1,0 +1,27 @@
+---
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import FAQWithContact from '../components/FAQWithContact.astro';
+import type { Pregunta } from '../lib/faq';
+
+interface Props {
+  breadcrumbs?: { text: string; href?: string }[];
+  faqItems?: Pregunta[];
+  faqEnContenido?: boolean;
+  faqTitle?: string;
+  footerNote?: string;
+}
+const { breadcrumbs = [], faqItems, faqEnContenido, faqTitle, footerNote } = Astro.props;
+---
+<TopBar />
+<Header />
+{breadcrumbs.length > 0 && <Breadcrumb items={breadcrumbs} />}
+<main id="main-content">
+  <slot />
+  {!faqEnContenido && <FAQWithContact data-fwc-modulo items={faqItems} title={faqTitle} />}
+</main>
+<Footer {footerNote} />
+<WhatsAppFloat />

@@ -1,6 +1,6 @@
 ---
 title: "Rollo PVC Calibre 80 Micras | Máxima Resistencia"
-description: "Película termoencogible PVC calibre 80 micras. La más resistente del catálogo. Para garrafones, transporte pesado y envases industriales. Pedido mínimo."
+description: "Película termoencogible PVC calibre 80 micras. La más resistente del catálogo. Para garrafones, transporte pesado y envases industriales."
 categoria: "pelicula-en-rollo"
 subcategoria: "calibre-80"
 imagen: "/img/productos/rollo-calibre-80-pvc.avif"

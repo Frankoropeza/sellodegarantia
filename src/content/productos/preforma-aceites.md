@@ -1,6 +1,6 @@
 ---
 title: "Preforma PVC para Aceites y Vinagres"
-description: "Preforma de PVC termoencogible para botellas de aceite de oliva, aceite vegetal, vinagre y aderezos ácidos. Resistente a grasas y ácidos. Transparente o."
+description: "Preforma de PVC termoencogible para botellas de aceite de oliva, aceite vegetal, vinagre y aderezos ácidos. Resistente a grasas y ácidos. Disponible en acabado transparente."
 categoria: "preformas-y-capsulas"
 subcategoria: "preforma-aceites"
 imagen: "/img/productos/preforma-aceites-pvc.avif"

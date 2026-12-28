@@ -1,0 +1,28 @@
+<section class="calculator" aria-labelledby="calc-title">
+  <h2 id="calc-title">Calculadora de metros de película PVC</h2>
+  <form id="film-calculator">
+    <label>Perímetro del envase (cm)<input name="perimetro" type="number" min="0.001" step="any" required /></label>
+    <label>Cantidad de piezas<input name="piezas" type="number" min="1" step="1" required /></label>
+    <label>Margen de desperdicio (%)<input name="margen" type="number" min="0" step="any" required /></label>
+    <button type="submit" class="btn btn--blue">Calcular metros</button>
+    <output aria-live="polite"></output>
+  </form>
+</section>
+<script>
+  const calculator = document.querySelector<HTMLFormElement>('#film-calculator');
+  calculator?.addEventListener('submit', event => {
+    event.preventDefault();
+    const fields = new FormData(calculator);
+    const meters = Number(fields.get('perimetro')) / 100 * Number(fields.get('piezas')) * (1 + Number(fields.get('margen')) / 100);
+    const output = calculator.querySelector('output')!;
+    output.value = Number.isFinite(meters) ? meters.toLocaleString('es-MX', { maximumFractionDigits: 3 }) + ' metros de película' : 'Revise las cantidades.';
+  });
+</script>
+<style>
+  .calculator { background:var(--color-gray-50); padding:1.5rem; margin-block:2rem; border-left:4px solid var(--color-primary); }
+  form,label { display:grid; gap:.5rem; }
+  form { gap:1rem; }
+  input { border:1px solid var(--color-gray-600); padding:.7rem; background:white; width:100%; }
+  button { justify-self:start; }
+  output { font-weight:700; }
+</style>

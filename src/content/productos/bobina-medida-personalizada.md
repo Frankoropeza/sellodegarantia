@@ -27,7 +27,7 @@ specs:
   - label: "Rango de anchos"
     value: "30mm a 600mm"
   - label: "Diámetro de core"
-    value: "25mm, 38mm, 76mm (1\", 1.5\", 3\") o a medida"
+    value: "25mm, 38mm, 76mm (1″, 1.5″, 3″) o a medida"
   - label: "Largo del rollo"
     value: "A especificación — desde 500m hasta 5,000m por rollo"
   - label: "Sentido de embobinado"

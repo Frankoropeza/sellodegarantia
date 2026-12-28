@@ -1,0 +1,7 @@
+---
+import { metaFor } from '../config/metas';
+const nombre = metaFor(Astro.url.pathname).title.split('|')[0].trim();
+---
+<div class="table-wrapper" tabindex="0" role="region" aria-label={`Tabla de referencia: ${nombre}`}>
+  <table {...Astro.props}><slot /></table>
+</div>

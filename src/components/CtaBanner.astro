@@ -1,4 +1,5 @@
 ---
+import { enOracion } from '../lib/titulos';
 interface Props {
   title: string;
   subtitle?: string;
@@ -14,7 +15,7 @@ const bgClass = variant === 'accent' ? 'cta-banner--accent' : 'cta-banner--prima
 <section class={`cta-banner ${bgClass}`}>
   <div class="cta-banner__inner">
     <div class="cta-banner__text">
-      <h2 class="cta-banner__title">{title}</h2>
+      <h2 class="cta-banner__title">{enOracion(title)}</h2>
       {subtitle && <p class="cta-banner__subtitle">{subtitle}</p>}
     </div>
     <a href={btnHref} class="btn btn--primary btn--lg cta-banner__btn">{btnText}</a>
@@ -31,7 +32,9 @@ const bgClass = variant === 'accent' ? 'cta-banner--accent' : 'cta-banner--prima
   }
   .cta-banner--accent {
     background: var(--color-accent);
+    color: #171b22;
   }
+  .cta-banner--primary .cta-banner__btn { color:#171b22; }
   .cta-banner__inner {
     max-width: var(--container-max);
     margin: 0 auto;
@@ -53,7 +56,7 @@ const bgClass = variant === 'accent' ? 'cta-banner--accent' : 'cta-banner--prima
   }
   .cta-banner--accent .cta-banner__btn {
     background: var(--color-white);
-    color: var(--color-accent);
+    color: var(--color-primary);
   }
   .cta-banner--accent .cta-banner__btn:hover {
     background: var(--color-gray-100);

@@ -1,6 +1,6 @@
 ---
 title: "Pistola de Calor Industrial 1500-2000W"
-description: "Pistola de calor industrial 1500-2000W para aplicación manual de mangas y sellos termoencogibles. Temperatura regulable. Para tirajes pequeños, muestras y."
+description: "Pistola de calor industrial 1500-2000W para aplicación manual de mangas y sellos termoencogibles. Temperatura regulable. Para tirajes pequeños y muestras."
 categoria: "maquinaria-de-aplicacion"
 subcategoria: "pistola-calor"
 imagen: "/img/productos/pistola-calor-industrial-2000w.avif"

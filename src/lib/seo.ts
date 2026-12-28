@@ -1,9 +1,10 @@
 // seo.ts — JSON-LD Schema generators for Sello de Garantía
 import {
   SITE_NAME, SITE_URL, LEGAL_NAME, SITE_DESCRIPTION,
-  PHONE, PHONE_HREF, EMAIL, WHATSAPP_HREF,
-  HOURS, LOCATION, GEO, BRAND, EXPERIENCE_YEARS,
-} from './config';
+  PHONE, EMAIL,
+  HOURS, LOCATION, GEO,
+} from '../config/site';
+import { stripTags } from './faq';
 
 export function organizationSchema() {
   return {
@@ -12,7 +13,7 @@ export function organizationSchema() {
     name: SITE_NAME,
     legalName: LEGAL_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
+    logo: `${SITE_URL}/img/logo.avif`,
     description: SITE_DESCRIPTION,
     telephone: `+52 ${PHONE}`,
     email: EMAIL,
@@ -40,7 +41,7 @@ export function localBusinessSchema() {
     name: SITE_NAME,
     legalName: LEGAL_NAME,
     url: SITE_URL,
-    image: `${SITE_URL}/logo.png`,
+    image: `${SITE_URL}/img/logo.avif`,
     description: SITE_DESCRIPTION,
     telephone: `+52 ${PHONE}`,
     email: EMAIL,
@@ -109,10 +110,10 @@ export function faqSchema(items: { question: string; answer: string }[]) {
     '@type': 'FAQPage',
     mainEntity: items.map((item) => ({
       '@type': 'Question',
-      name: item.question,
+      name: stripTags(item.question),
       acceptedAnswer: {
         '@type': 'Answer',
-        text: item.answer,
+        text: stripTags(item.answer),
       },
     })),
   };

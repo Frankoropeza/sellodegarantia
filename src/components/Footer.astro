@@ -1,27 +1,41 @@
 ---
-import { SITE_NAME, PHONE, PHONE_HREF, EMAIL, LOCATION, CATEGORIES, INDUSTRIES } from '../lib/config';
+import MarcaEstrella from './MarcaEstrella.astro';
+import { SITE_NAME, PHONE, EMAIL, LOCATION, CATEGORIES, INDUSTRIES, CONTACT, telUrl, waUrl, mensajeDeProducto } from '../config/site';
+import { SOCIAL, LEGAL } from '../config/navigation';
 
+interface Props { footerNote?: string }
+const { footerNote } = Astro.props;
 const year = new Date().getFullYear();
 const isHome = (Astro.url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '') || '/') === '/';
 ---
 
 <footer class="footer">
+  <div class="footer__cta">
+    <div class="footer__cta-inner">
+      <div>
+        <h2>Cotización de sellos de garantía y película de PVC</h2>
+        <p>Indique el producto, las medidas de su envase y la cantidad que necesita.{footerNote && <span> {footerNote} <a href="/contacto/">Contacto con la planta</a></span>}{isHome && ' Contamos con 28 años de experiencia. Cotización en menos de 24 horas, respuesta el mismo día y muestras sin costo.'}</p>
+      </div>
+      <a href={waUrl(mensajeDeProducto(Astro.url.pathname))} target="_blank" rel="noopener">Cotización por WhatsApp</a>
+    </div>
+  </div>
   <div class="footer__inner">
     <div class="footer__grid">
       <!-- Brand + Contact -->
       <div class="footer__col">
-        <p class="footer__brand">◆ {SITE_NAME}</p>
+        <p class="footer__brand"><MarcaEstrella /> {SITE_NAME}</p>
         <p class="footer__text">Fabricantes de película de PVC termoencogible y sellos de garantía desde 1998.</p>
         <div class="footer__contact">
-          <a href={PHONE_HREF}>📞 {PHONE}</a>
-          <a href={`mailto:${EMAIL}`}>✉️ {EMAIL}</a>
-          <p>📍 {LOCATION.full}</p>
+          <a href={telUrl()}>{PHONE}</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <p>{LOCATION.full}</p>
+          <p>Horario de atención · {CONTACT.schedule.display}</p>
         </div>
       </div>
 
       <!-- Productos -->
       <div class="footer__col">
-        <h4 class="footer__heading">Productos</h4>
+        <h3 class="footer__heading">Productos</h3>
         <ul class="footer__links">
           {CATEGORIES.map((cat) => (
             <li><a href={`/productos/${cat.slug}/`}>{cat.title}</a></li>
@@ -31,7 +45,7 @@ const isHome = (Astro.url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/,
 
       <!-- Industrias -->
       <div class="footer__col">
-        <h4 class="footer__heading">Industrias</h4>
+        <h3 class="footer__heading">Industrias</h3>
         <ul class="footer__links">
           {INDUSTRIES.slice(0, 6).map((ind) => (
             <li><a href={ind.href}>{ind.name}</a></li>
@@ -41,19 +55,21 @@ const isHome = (Astro.url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/,
 
       <!-- Empresa -->
       <div class="footer__col">
-        <h4 class="footer__heading">Empresa</h4>
+        <h3 class="footer__heading">Empresa</h3>
         <ul class="footer__links">
           <li><a href="/nosotros/">Nosotros</a></li>
-          <li><a href="/contacto/">Contacto</a></li>
-          <li><a href="/cotizar/">Solicitar Cotización</a></li>
+          <li><a href="/contacto/">Contacto de ventas</a></li>
+          <li><a href="/blog/">Guías de empaque</a></li>
+          <li><a href="/cotizar/">Cotización de productos</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer__bottom">
       <p>© {year} {SITE_NAME}. Todos los derechos reservados.</p>
-      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-        <a href="/aviso-de-privacidad/">Aviso de Privacidad</a>
+      <div class="footer__legal">
+        {LEGAL.map(link => <a href={link.href}>{link.text}</a>)}
+        {SOCIAL.length > 0 && SOCIAL.map(link => <a href={link.href} rel="noopener external">{link.text}</a>)}
         {isHome && <a href="https://origenlab.com" rel="noopener external">origenlab.com · diseño web</a>}
       </div>
     </div>
@@ -61,10 +77,17 @@ const isHome = (Astro.url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/,
 </footer>
 
 <style>
+  .footer__cta { background:var(--color-primary); color:white; }
+  .footer__cta-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.25rem; max-width:var(--container-max); margin:auto; padding:2.5rem var(--container-padding); }
+  .footer__cta h2 { color:inherit; font-size:var(--text-fluid-22-32); margin-bottom:.5rem; }
+  .footer__cta p a { color:inherit; text-decoration:underline; }
+  .footer__cta-inner > a { padding:.8rem 1.15rem; background:var(--color-accent); color:#171717; font-weight:700; }
+  .footer__legal { display:flex; flex-wrap:wrap; gap:1rem; }
+  .footer__contact { overflow-wrap:anywhere; }
   .footer {
     background: var(--color-dark);
     color: var(--color-gray-400);
-    padding: var(--space-16) 0 0;
+    padding: 0;
   }
   .footer__inner {
     max-width: var(--container-max);
@@ -75,9 +98,9 @@ const isHome = (Astro.url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/,
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-10);
-    padding-bottom: var(--space-12);
+    padding-block: var(--space-12);
   }
-  .footer__brand {
+  .footer__brand { display:flex; align-items:center; gap:.4rem;
     color: var(--color-white);
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-bold);
@@ -114,13 +137,13 @@ const isHome = (Astro.url.pathname.replace(/\/index\.html$/, '').replace(/\/+$/,
   .footer__links a:hover { color: var(--color-white); }
   .footer__bottom {
     border-top: 1px solid rgba(255,255,255,0.1);
-    padding: var(--space-6) 0;
+    padding: 1.5rem 0 5.75rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-4);
-    font-size: var(--font-size-xs);
+    font-size: .875rem;
   }
   .footer__bottom a:hover { color: var(--color-white); }
 

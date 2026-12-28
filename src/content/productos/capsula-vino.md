@@ -1,6 +1,6 @@
 ---
-title: "Cápsula PVC para Botella de Vino"
-description: "Cápsula termoencogible de PVC para botellas de vino. Compatible con tapón de corcho y screw-cap. Diámetros 30-38mm. Liso o impreso. Pedido mínimo 2,000."
+title: "Cápsula de PVC para Botella de Vino"
+description: "Cápsula termoencogible de PVC para botellas de vino. Compatible con tapón de corcho y screw-cap. Diámetros 30-38mm. Liso o impreso. Pedido mínimo de la cápsula lisa de 2,000 piezas."
 categoria: "preformas-y-capsulas"
 subcategoria: "capsula-vino"
 imagen: "/img/productos/capsula-vino-pvc.avif"

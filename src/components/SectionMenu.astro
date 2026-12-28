@@ -1,0 +1,22 @@
+---
+import { NAV_LINKS as NAV } from '../config/site';
+interface Props { items?: {text: string; href: string}[]; label?: string; ctaText?: string }
+const { items = NAV.filter(item => !['/', '/contacto/'].includes(item.href)), label = 'Secciones del sitio', ctaText = 'Cotización de película PVC' } = Astro.props;
+---
+<nav class="section-menu" aria-label={label}>
+  <ul class="container">
+    {items.map(({ href, text }) => <li class="secbtn"><a href={href} class="secbtn__top">{text}</a></li>)}
+    <li class="secbtn section-menu__cell--cta"><a class="secbtn__top" href="/cotizar/">{ctaText} <span aria-hidden="true">↗</span></a></li>
+  </ul>
+</nav>
+<style>
+  .secbtn { min-width: 0; }
+  .secbtn__top { min-width: 0; overflow-wrap:anywhere; }
+  .section-menu { border-block:1px solid var(--c-border,var(--color-gray-300)); background:var(--color-gray-50); }
+  .section-menu ul { display:grid; grid-template-columns: 1fr 1fr; }
+  li { display:flex; }
+  a { display:flex; align-items:center; justify-content:center; gap:.5rem; width:100%; min-height:3.5rem; padding:.75rem; border:1px solid var(--c-border,var(--color-gray-300)); text-align:center; font-weight:700; }
+  a:hover { text-decoration:underline; }
+  .section-menu__cell--cta a { background:var(--color-accent); color:#171b22; }
+  @media(min-width:48rem) { .section-menu ul { display:flex; } li { flex:1; } }
+</style>

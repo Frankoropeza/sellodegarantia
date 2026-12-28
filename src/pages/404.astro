@@ -1,17 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import TopBar from '../components/TopBar.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import WhatsAppBubble from '../components/WhatsAppBubble.astro';
 ---
 
-<Base
+<Base faqTitle="¿Qué información necesita para su proyecto?" breadcrumbs={[{text:"Inicio",href:"/"},{text:"Página no encontrada"}]}
   title="Página No Encontrada | Sello de Garantía"
   description="La página que busca no existe. Visite nuestro catálogo de sellos de garantía, mangas retráctiles y película PVC termoencogible."
 >
-  <TopBar />
-  <Header />
 
   <section class="section error-section">
     <div class="container text-center">
@@ -19,15 +13,13 @@ import WhatsAppBubble from '../components/WhatsAppBubble.astro';
       <p class="error-subtitle">Página no encontrada</p>
       <p class="error-text">La página que busca no existe o fue movida. Use los enlaces de abajo para encontrar lo que necesita.</p>
       <div class="error-links">
-        <a href="/" class="btn btn--primary btn--lg">Página de inicio</a>
+        <a href="/" class="btn btn--primary btn--lg">Sellos de garantía de PVC</a>
         <a href="/productos/" class="btn btn--outline btn--lg">Catálogo de productos</a>
-        <a href="/cotizar/" class="btn btn--outline btn--lg">Cotizar</a>
+        <a href="/cotizar/" class="btn btn--outline btn--lg">Cotización de película PVC</a>
       </div>
     </div>
   </section>
 
-  <Footer />
-  <WhatsAppBubble />
 </Base>
 
 <style>

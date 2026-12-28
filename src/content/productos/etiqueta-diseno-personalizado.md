@@ -1,6 +1,6 @@
 ---
 title: "Diseño Personalizado de Etiqueta Retráctil"
-description: "Servicio de diseño gráfico especializado en etiquetas retráctiles de PVC. Mockup 3D incluido. Diseñadores con experiencia en PVC termoencogible. Arte."
+description: "Servicio de diseño gráfico especializado en etiquetas retráctiles de PVC. Mockup 3D incluido. Diseñadores con experiencia en PVC termoencogible."
 categoria: "etiquetas-impresas"
 subcategoria: "diseno-personalizado"
 imagen: "/img/productos/etiqueta-diseno-personalizado-pvc.avif"

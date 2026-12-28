@@ -1,0 +1,125 @@
+import type { Pregunta } from '../lib/faq';
+
+export const preguntasPaginas: Record<string, Pregunta[]> = {
+  "/": [
+    { question: "¿Qué parte del envase debo medir para pedir una banda de tapa?", answer: "Mida el diámetro de la tapa y la altura de la unión que quiere cubrir." },
+  ],
+  "404": [
+    { question: "¿Por qué aparece el número 404?", answer: "La dirección solicitada corresponde a una página que se movió o que ya no existe." },
+    { question: "¿Dónde puedo retomar la búsqueda de un sello?", answer: "El enlace al catálogo reúne las familias de sellos de garantía y empaque." },
+    { question: "¿Cómo vuelvo a la página principal desde este aviso?", answer: "El enlace «Sellos de garantía de PVC» lo lleva a la portada." },
+    { question: "¿Puedo cotizar aunque haya llegado por una dirección anterior?", answer: "Sí. El enlace de cotización abre el formulario para describir su proyecto." },
+    { question: "¿Dónde encuentro las presentaciones de manga si falla un enlace?", answer: "Entre al catálogo y seleccione la familia de mangas retráctiles." },
+    { question: "¿Cómo localizo una aplicación para mi sector desde esta página?", answer: "Use «Industrias» en la navegación para consultar las aplicaciones por sector." },
+    { question: "¿Dónde están las guías técnicas si cambió un enlace de lectura?", answer: "El menú del sitio da acceso al blog sobre película y sellado." },
+    { question: "¿Cómo comunico a ventas qué producto estaba buscando?", answer: "En el formulario de preguntas, seleccione la familia y describa lo que necesita." },
+  ],
+  "contacto": [
+    { question: "¿En qué alcaldía puedo contactar a la planta?", answer: "La planta se encuentra en Iztapalapa, en el barrio Santa Bárbara." },
+    { question: "¿Cuál es el teléfono de ventas en Iztapalapa?", answer: "Puede llamar a ventas al 55 5686 3599." },
+    { question: "¿Qué correo recibe consultas de materiales?", answer: "Las consultas técnicas se reciben en ventas@sellodegarantia.com." },
+    { question: "¿En qué horario atienden de lunes a viernes?", answer: "Entre semana la atención es de 9:00 a 18:00 horas." },
+    { question: "¿A qué hora cierra la atención sabatina?", answer: "Los sábados se atiende de 9:00 a 14:00 horas." },
+    { question: "¿Cuál es el código postal de la planta?", answer: "El código postal de la planta de Iztapalapa es 09000." },
+    { question: "¿Por dónde puedo preguntar por un pedido en curso?", answer: "Ventas atiende el seguimiento de pedidos por teléfono, WhatsApp y correo electrónico." },
+    { question: "¿Cuándo responde ventas a una solicitud de cotización?", answer: "El equipo comercial responde el mismo día hábil en que recibe la solicitud." },
+  ],
+  "cotizar": [
+    { question: "¿Qué hago si todavía no elegí una familia de producto?", answer: "En «Producto de interés» seleccione «Otro / No estoy seguro» y describa su envase." },
+    { question: "¿Dónde indico cuántas piezas quiero cotizar?", answer: "Seleccione el rango correspondiente en «Cantidad aproximada»." },
+    { question: "¿Cómo solicito asesoría al elegir el espesor en el formulario?", answer: "En «Calibre preferido» elija «No sé / Asesoría»." },
+    { question: "¿Qué calibres puedo seleccionar directamente en la solicitud?", answer: "El formulario permite seleccionar 40, 50, 60 u 80 micras." },
+    { question: "¿Cómo pido que mi cotización sea para sello liso?", answer: "En la pregunta sobre impresión seleccione «No, sello liso»." },
+    { question: "¿Cómo indico un diseño de cinco colores en la solicitud?", answer: "Elija la opción de cuatro a seis colores en el campo de impresión." },
+    { question: "¿Qué detalles van en la descripción de mi proyecto?", answer: "Anote el envase, sus medidas, la industria y el uso previsto." },
+    { question: "¿Qué canal abre el formulario al enviar mi solicitud?", answer: "El formulario prepara su solicitud de cotización en WhatsApp." },
+  ],
+  "nosotros": [
+    { question: "¿Dónde fabrica Tumipack la película para sellos?", answer: "La fabricación se realiza en su planta de Iztapalapa, Ciudad de México." },
+    { question: "¿Desde cuándo opera la planta de sellos?", answer: "La historia de la empresa comienza en 1998." },
+    { question: "¿Qué procesos controla el fabricante en planta?", answer: "El equipo controla la extrusión, la impresión, el corte y el empaque." },
+    { question: "¿Qué medidas usa la planta para preparar una cotización?", answer: "Se solicitan el diámetro del envase y la altura del sello, junto con la cantidad y la impresión deseada." },
+    { question: "¿Cómo reviso mi diseño antes de que se imprima el sello?", answer: "La planta envía una prueba digital para su aprobación antes de producir." },
+    { question: "¿Qué se revisa al terminar un lote?", answer: "Se comprueban la contracción, la adherencia de las tintas, las dimensiones y el acabado visual." },
+    { question: "¿Cómo llega el pedido desde Iztapalapa a otros estados?", answer: "Se envía por paquetería o por transporte de carga según el volumen." },
+    { question: "¿Qué incluye la asesoría de la planta sobre aplicación?", answer: "El equipo ayuda a elegir calibre, tipo de sello y método de aplicación." },
+  ],
+  "productos": [
+    { question: "¿Qué familia del catálogo cubre la unión entre tapa y envase?", answer: "Los sellos de garantía forman una banda sobre esa unión." },
+    { question: "¿Qué presentación del catálogo deja libre parte de la botella?", answer: "La manga parcial permite cubrir una zona y dejar visible el resto de la botella." },
+    { question: "¿Qué familia sirve para mostrar información sobre todo el cuerpo?", answer: "Las etiquetas retráctiles de cuerpo completo rodean el envase y llevan el diseño impreso." },
+    { question: "¿Dónde comparo cierres para botellas de vino y destilados?", answer: "La familia de preformas y cápsulas reúne las opciones para vino, licor y mezcal." },
+    { question: "¿Qué opción del catálogo se corta directamente en línea?", answer: "La película en rollo se entrega en bobina para cortarse y aplicarse en el equipo." },
+    { question: "¿Dónde puedo comparar equipos de colocación y de contracción?", answer: "En maquinaria de aplicación encontrará aplicadoras, túneles de vapor o aire y pistolas de calor." },
+    { question: "¿Qué presentación agrupa varias piezas en un solo empaque?", answer: "La manga multipak reúne varias unidades en una presentación conjunta." },
+    { question: "¿Cómo ubico una bobina para una línea con diseño impreso?", answer: "En película en rollo encontrará la bobina impresa para máquina automática." },
+  ],
+  "industrias": [
+    { question: "¿Qué sección trata el sellado de frascos de medicamentos?", answer: "La sección farmacéutica reúne las aplicaciones para frascos y cierres de medicamentos." },
+    { question: "¿Dónde comparo aplicaciones para salsas y conservas?", answer: "En alimentos y bebidas se presentan los sellos y las mangas destinados al empaque de alimentos." },
+    { question: "¿En qué sector se describen los sellos de garrafón?", answer: "Agua y embotellado reúne las aplicaciones para purificadoras y garrafones." },
+    { question: "¿Dónde consulto las cápsulas para una bodega?", answer: "La sección de vinos y licores trata los cierres y la presentación de las botellas." },
+    { question: "¿Qué sección corresponde a un frasco de suplementos?", answer: "Consulte productos naturales para revisar el sellado de suplementos." },
+    { question: "¿Dónde encuentro aplicaciones para válvulas de cilindros?", answer: "Las aplicaciones de gas y petroquímica incluyen sellos para cilindros." },
+    { question: "¿Cómo se organizan las opciones de empaque por industria?", answer: "Las fichas relacionan el envase y su cierre con el tipo de sello, manga o cápsula que usa el sector." },
+    { question: "¿Qué datos puedo consultar dentro de una ficha sectorial?", answer: "Cada ficha reúne aplicaciones, especificaciones técnicas y preguntas sobre los envases de esa industria." },
+  ],
+  "blog": [
+    { question: "¿Dónde puedo comparar los cuatro espesores de película?", answer: "La guía de calibres compara las películas de 40, 50, 60 y 80 micras." },
+    { question: "¿Qué lectura ayuda a estimar el material de una corrida?", answer: "La guía de cálculo relaciona el tamaño del envase y la cantidad de piezas con el consumo de película." },
+    { question: "¿Hay una guía para comparar manga y etiqueta adhesiva?", answer: "Sí. El blog incluye artículos que comparan los dos métodos de etiquetado." },
+    { question: "¿Qué artículo explica la impresión a seis tintas?", answer: "El artículo sobre rotograbado explica cómo se imprime el diseño sobre película de PVC." },
+    { question: "¿Dónde puedo leer sobre prevención de paros del túnel?", answer: "La guía de mantenimiento de túneles de calor aborda las revisiones preventivas del equipo." },
+    { question: "¿Qué lectura aborda el crecimiento de una línea de sellado?", answer: "El artículo sobre escala de producción analiza el paso de uno a diez millones de piezas al mes." },
+    { question: "¿Qué guía trata la identidad de marca en un sello?", answer: "El artículo de sellos personalizados describe las opciones de diseño e impresión en México." },
+    { question: "¿Hay una lectura sobre errores al especificar la película?", answer: "Sí. La guía de diez errores comunes reúne problemas de selección de película y cómo evitarlos." },
+  ],
+  "productos/sellos-de-garantia": [
+    { question: "¿Qué diferencia hay entre la banda cristal y la pigmentada?", answer: "La banda cristal deja ver la tapa. La versión pigmentada permite identificarla por color." },
+    { question: "¿Cómo facilito la apertura de una banda de garantía?", answer: "Puede elegir un sello con microperforación para que el consumidor abra la banda por esa línea." },
+  ],
+  "productos/etiquetas-impresas": [
+    { question: "¿Qué opción del catálogo combina etiqueta y holograma?", answer: "La etiqueta de seguridad incorpora un holograma al diseño del envase." },
+    { question: "¿Cómo elijo entre una etiqueta completa y una parcial?", answer: "La completa cubre todo el cuerpo. La parcial concentra el diseño en la franja que necesita identificar." },
+  ],
+  "productos/mangas-retractiles": [
+    { question: "¿Qué presentación de manga sirve para empacar un conjunto?", answer: "La manga multipak agrupa varias unidades bajo una misma envoltura." },
+    { question: "¿Qué manga conviene comparar si mi recipiente es metálico?", answer: "La familia incluye una manga específica para latas y envases metálicos." },
+  ],
+  "productos/pelicula-en-rollo": [
+    { question: "¿Qué opción hay si mi equipo exige dimensiones especiales?", answer: "La bobina a medida permite especificar las dimensiones del rollo para el equipo." },
+    { question: "¿Cómo distingo un rollo por calibre de una bobina para impresión automática?", answer: "Los rollos se agrupan por espesor. La bobina impresa está destinada a alimentar una máquina automática con el diseño ya incorporado." },
+  ],
+  "productos/preformas-y-capsulas": [
+    { question: "¿Qué presentaciones del catálogo corresponden a aderezos y vinagres?", answer: "La familia distingue preformas para salsas y aderezos de las destinadas a aceites y vinagres." },
+    { question: "¿Qué opción hay para una botella de mezcal artesanal?", answer: "El catálogo incluye una cápsula para mezcal, además de las presentaciones para vino y licor." },
+  ],
+  "productos/maquinaria-de-aplicacion": [
+    { question: "¿Qué opción de maquinaria hay para tirajes medios y variados?", answer: "La aplicadora semiautomática permite la colocación manual con un operador y la contracción en un túnel integrado." },
+    { question: "¿Qué alternativa portátil hay para aplicar calor a un sello?", answer: "La pistola industrial aplica calor de manera manual y se utiliza para tirajes bajos." },
+  ],
+  "industrias/alimentos-bebidas": [
+    { question: "¿Qué presentación conserva visible la tapa de un alimento?", answer: "El sello liso transparente cubre el cierre y permite seguir viendo la tapa." },
+    { question: "¿Qué opción cubre el cierre de una botella de aderezo?", answer: "La selección para alimentos incluye una preforma para salsas y aderezos." },
+  ],
+  "industrias/agua-embotellado": [
+    { question: "¿Qué presentación corresponde al garrafón de reparto?", answer: "La selección para purificadoras incluye un sello específico para garrafón de 20 litros." },
+    { question: "¿Qué opción tiene la purificadora para marcar la banda con colores?", answer: "Puede usar el sello impreso a seis tintas para identificar la marca en la banda." },
+  ],
+  "industrias/farmaceutica": [
+    { question: "¿Qué opción facilita abrir el sello del frasco?", answer: "El catálogo farmacéutico incluye un sello con perforación para dirigir la apertura." },
+    { question: "¿Cómo mantengo visible la tapa original de un medicamento?", answer: "Entre los productos para laboratorio está el sello liso transparente." },
+  ],
+  "industrias/gas-petroquimica": [
+    { question: "¿Qué presentación permite identificar el cierre de un cilindro por color?", answer: "El catálogo del sector incluye un sello liso de color para esa identificación." },
+    { question: "¿Qué opción de apertura hay para una banda de cilindro?", answer: "Puede elegir el sello con perforación entre las presentaciones para gas y petroquímica." },
+  ],
+  "industrias/productos-naturales": [
+    { question: "¿Qué opción cubre todo el frasco de un suplemento?", answer: "La etiqueta retráctil completa cubre el cuerpo del frasco con la información del producto." },
+    { question: "¿Qué banda permite ver el cierre de un producto natural?", answer: "El sello liso transparente permite inspeccionar la tapa del frasco a través de la película." },
+  ],
+  "industrias/vinos-licores": [
+    { question: "¿Cómo distingo las presentaciones para vino, licor y mezcal?", answer: "La selección del sector incluye una ficha de cápsula para cada uno de esos tres tipos de bebida." },
+    { question: "¿Qué alternativa a la cápsula permite imprimir una banda para una bebida?", answer: "La selección para vinos y licores incluye un sello impreso a seis tintas." },
+  ],
+};

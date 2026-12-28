@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const productos = defineCollection({
@@ -13,7 +14,7 @@ const productos = defineCollection({
     specs: z.array(z.object({
       label: z.string(),
       value: z.string(),
-    })).optional(),
+    }).strict()).optional(),
     material: z.string().optional(),
     calibres: z.string().optional(),
     diametros: z.string().optional(),
@@ -23,7 +24,7 @@ const productos = defineCollection({
     heroSeo2: z.string().optional(),
     destacado: z.boolean().default(false),
     orden: z.number().default(0),
-  }),
+  }).strict(),
 });
 
 const blog = defineCollection({
@@ -42,8 +43,8 @@ const blog = defineCollection({
     faqs: z.array(z.object({
       question: z.string(),
       answer: z.string(),
-    })).optional(),
-  }),
+    }).strict()).optional(),
+  }).strict(),
 });
 
 export const collections = { productos, blog };

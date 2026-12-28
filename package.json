@@ -3,20 +3,36 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run validate:mdx && astro build && node scripts/check-anclas.mjs",
+    "build": "npm run validate:mdx && node scripts/check-demo.mjs && astro build && node scripts/check-url-shape.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "validate:mdx": "node scripts/validate-mdx.mjs",
-    "install:hooks": "bash scripts/install-hooks.sh"
+    "install:hooks": "bash scripts/install-hooks.sh",
+    "postbuild": "node scripts/variantes.mjs && node scripts/check-regresiones.mjs && node scripts/check-links.mjs && node scripts/check-anchors.mjs && node scripts/check-ids.mjs && node scripts/check-dist-content.mjs && node scripts/check-anclas.mjs && node scripts/check-seo-titulos.mjs && node scripts/check-seo.mjs && node scripts/check-faq.mjs && node scripts/check-duplicacion.mjs --strict && node scripts/check-codigo.mjs",
+    "check:articulos": "node scripts/check-articulos.mjs",
+    "prebuild": "node scripts/check-contrast.mjs && node scripts/escala-fluida.mjs && astro check",
+    "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/mdx": "^5.0.2",
-    "@astrojs/sitemap": "^3.7.1",
-    "astro": "^6.0.8",
-    "gray-matter": "^4.0.3"
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "@fontsource/ibm-plex-sans-condensed": "^6.0.1",
+    "astro": "^7.5.3",
+    "gray-matter": "^4.0.3",
+    "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0"
+    }
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
   }
 }

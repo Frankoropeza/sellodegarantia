@@ -1,6 +1,4 @@
 ---
-import { serializeJsonLd } from '../lib/jsonld';
-import { SITE_URL } from '../lib/config';
 
 interface BreadcrumbItem {
   text: string;
@@ -12,26 +10,16 @@ interface Props {
 
 const { items } = Astro.props;
 
-const schemaData = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: items.map((item, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: item.text,
-    item: item.href ? (item.href.startsWith('http') ? item.href : `${SITE_URL}${item.href}`) : `${SITE_URL}${Astro.url.pathname}`,
-  })),
-};
 ---
 
-<nav class="breadcrumb" aria-label="Breadcrumb">
+<nav class="breadcrumb" aria-label="Migas de pan">
   <ol class="breadcrumb__list container">
     {items.map((item, i) => (
       <li class="breadcrumb__item">
         {i < items.length - 1 ? (
           <>
             <a href={item.href} class="breadcrumb__link">{item.text}</a>
-            <span class="breadcrumb__sep">/</span>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
           </>
         ) : (
           <span class="breadcrumb__current" aria-current="page">{item.text}</span>
@@ -41,7 +29,6 @@ const schemaData = {
   </ol>
 </nav>
 
-<script type="application/ld+json" set:html={serializeJsonLd(schemaData)} />
 
 <style>
   .breadcrumb {

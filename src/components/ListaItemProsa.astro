@@ -1,0 +1,12 @@
+---
+import { randomUUID } from 'node:crypto';
+
+const props = Astro.props;
+const html = await Astro.slots.render('default');
+const tarea = String(props.class ?? '').split(/\s+/).includes('task-list-item');
+const id = tarea ? props.id ?? `tarea-${randomUUID()}` : props.id;
+const contenido = tarea
+  ? html.replace(/^(\s*(?:<p>\s*)?<input\b)/, `$1 aria-labelledby="${id}"`)
+  : html;
+---
+<li {...props} id={id} set:html={contenido} />

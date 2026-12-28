@@ -1,6 +1,6 @@
 ---
-title: "Cápsula PVC para Mezcal y Destilados"
-description: "Cápsula termoencogible de PVC para mezcal, sotol, raicilla y destilados artesanales. Formatos irregulares disponibles. Incluye NOM y categoría. Lotes."
+title: "Cápsula de PVC para Mezcal y Destilados"
+description: "Cápsula termoencogible de PVC para mezcal, sotol, raicilla y destilados artesanales. Formatos irregulares disponibles. Incluye NOM y categoría."
 categoria: "preformas-y-capsulas"
 subcategoria: "capsula-mezcal"
 imagen: "/img/productos/capsula-mezcal-pvc.avif"

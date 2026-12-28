@@ -1,16 +1,16 @@
 ---
+import { enOracion } from '../../lib/titulos';
+import { preguntasFichas } from '../../config/preguntas-fichas';
+import FAQWithContact from '../../components/FAQWithContact.astro';
 import Base from '../../layouts/Base.astro';
-import TopBar from '../../components/TopBar.astro';
-import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
+import Prosa from '../../components/Prosa.astro';
 import ProductGallery from '../../components/ProductGallery.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
-import Footer from '../../components/Footer.astro';
-import WhatsAppBubble from '../../components/WhatsAppBubble.astro';
 
 import { getCollection, render } from 'astro:content';
-import { SITE_NAME, CATEGORIES, WHATSAPP } from '../../lib/config';
+import { metaFor } from '../../config/metas';
+import { CATEGORIES, waUrl } from '../../config/site';
 import { organizationSchema, localBusinessSchema } from '../../lib/seo';
 
 export async function getStaticPaths() {
@@ -24,7 +24,9 @@ export async function getStaticPaths() {
 const { producto } = Astro.props;
 const { Content } = await render(producto);
 const data = producto.data;
+const fichaFaq = preguntasFichas[producto.id];
 
+const heading = data.title.split(/[—|]/)[0].trim().split(/\s+/);
 const parentCat = CATEGORIES.find(c => c.slug === data.categoria);
 const parentTitle = parentCat?.title ?? 'Productos';
 const parentSlug = parentCat?.slug ?? '';
@@ -44,44 +46,40 @@ const structuredData = [
   localBusinessSchema(),
 ];
 
-const waMsg = `Hola, me interesa cotizar: ${data.title.split('—')[0].trim()}`;
-const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
+const productName = enOracion(data.title.split(/[—|]/)[0].trim());
+const familyName = enOracion(parentTitle, false);
+const quoteLabel = `Cotización de ${familyName}`;
+const whatsappLabel = `Cotización de ${familyName} por WhatsApp`;
+const waMsg = `Hola, quiero cotizar este producto: ${productName}.`;
+const waHref = waUrl(waMsg);
 ---
 
-<Base
+<Base faqEnContenido faqItems={fichaFaq} breadcrumbs={breadcrumbs}
   title={data.title}
   description={data.description}
   structuredData={structuredData}
 >
-  <TopBar />
-  <Header />
-  <Breadcrumb items={breadcrumbs} />
 
   <Hero
     badge={parentTitle}
-    title={data.title.split('—')[0].trim()}
-    description={data.description}
-    primaryCta={{ text: 'Solicitar Cotización', href: '/cotizar/' }}
-    secondaryCta={{ text: 'WhatsApp Directo', href: waHref }}
+    title={heading.slice(0, -1).join(' ')}
+    accent={heading.at(-1)!}
+    subtitle={metaFor(Astro.url.pathname).description}
+    primaryCta={{ text: quoteLabel, href: '/cotizar/' }}
+    secondaryCta={{ text: whatsappLabel, href: waHref }}
     metrics={[]}
-  >
-    <Fragment slot="hero-seo">
-      <div class="hero-seo">
-        <p class="hero-seo__text">
-          {data.heroSeo1 || data.description}
-        </p>
-        <p class="hero-seo__text">
-          {data.heroSeo2 || 'Somos fabricantes directos con planta en Ciudad de México. Cada producto se fabrica a la medida exacta de su envase. Envíenos las dimensiones y le cotizamos en menos de 24 horas. Muestras sin costo a cualquier parte de la República Mexicana.'}
-        </p>
-      </div>
-    </Fragment>
-  </Hero>
+    descRight={[
+      data.heroSeo1 || data.description,
+      data.heroSeo2 || 'Somos fabricantes directos con planta en Ciudad de México. Cada producto se fabrica a la medida exacta de su envase. Envíenos las dimensiones y le cotizamos en menos de 24 horas. Muestras sin costo a cualquier parte de la República Mexicana.',
+    ]}
+  />
+
 
   <!-- CTA Bar -->
   <CtaBanner
-    title={`¿Necesita ${data.title.split('—')[0].trim().toLowerCase()}?`}
+    title={`¿Necesita ${enOracion(productName, false)}?`}
     subtitle="Fabricamos a la medida exacta de su envase. Cotización sin compromiso."
-    btnText="Cotizar Ahora"
+    btnText={quoteLabel}
     btnHref="/cotizar/"
     variant="accent"
   />
@@ -91,19 +89,20 @@ const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
     <div class="container">
       <div class="product-layout">
         <!-- Main Content -->
-        <main class="product-main">
+        <article class="product-main">
           {data.galeria && data.galeria.length > 0 && (
             <ProductGallery images={data.galeria} title={data.title.split('—')[0].trim()} />
           )}
 
-          <div class="prose">
-            <Content />
+          <div class="prosa">
+            <p>{data.description}</p>
+            <Prosa Content={Content} />
           </div>
 
           <!-- Full Specs Table -->
           {data.specs && data.specs.length > 0 && (
-            <div class="specs-block">
-              <h2 class="specs-block__title">Especificaciones Técnicas Completas</h2>
+            <div class="specs-block" tabindex="0" role="region" aria-labelledby="specs-title">
+              <h2 id="specs-title" class="specs-block__title">Especificaciones técnicas completas</h2>
               <table class="specs-table">
                 <thead>
                   <tr>
@@ -122,7 +121,7 @@ const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
               </table>
             </div>
           )}
-        </main>
+        </article>
 
         <!-- Sidebar -->
         <aside class="product-sidebar">
@@ -130,14 +129,14 @@ const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
           <div class="sidebar-card sidebar-card--cta">
             <h3 class="sidebar-card__title">Cotizar este producto</h3>
             <p class="sidebar-card__desc">Envíenos las medidas de su envase y le mandamos presupuesto + muestras sin costo.</p>
-            <a href="/cotizar/" class="sidebar-btn sidebar-btn--primary">Solicitar Cotización</a>
-            <a href={waHref} target="_blank" rel="noopener" class="sidebar-btn sidebar-btn--wa">WhatsApp Directo</a>
+            <a href="/cotizar/" class="sidebar-btn sidebar-btn--primary">{quoteLabel}</a>
+            <a href={waHref} target="_blank" rel="noopener" class="sidebar-btn sidebar-btn--wa">{whatsappLabel}</a>
           </div>
 
           <!-- Category Navigation -->
           {parentCat && (
             <div class="sidebar-card">
-              <h3 class="sidebar-card__title">Más en {parentTitle}</h3>
+              <h3 class="sidebar-card__title">Más en {familyName}</h3>
               <div class="sidebar-nav">
                 {parentCat.subcategories.map((sub) => (
                   <a href={sub.href} class="sidebar-nav__link">{sub.name}</a>
@@ -181,41 +180,27 @@ const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
   <CtaBanner
     title="Fabricante directo — precios de planta"
     subtitle="Sin intermediarios. 28 años de experiencia en película PVC termoencogible."
-    btnText="Contactar"
+    btnText="Contacto con la planta"
     btnHref="/contacto/"
     variant="primary"
   />
 
-  <Footer />
-  <WhatsAppBubble />
+
+  <FAQWithContact items={fichaFaq} title={`Preguntas sobre ${enOracion(productName, false)}`} />
+
 </Base>
 
 <style>
-  /* ══ Hero SEO ══ */
-  .hero-seo {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-  .hero-seo__text {
-    background: rgba(255, 255, 255, 0.08);
-    padding: var(--space-5);
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-relaxed);
-    color: rgba(255, 255, 255, 0.88);
-  }
-
   /* ══ Content Layout ══ */
   .product-layout {
     display: grid;
-    grid-template-columns: 1fr 360px;
+    grid-template-columns: minmax(0, 1fr) 360px;
     gap: 3rem;
     align-items: start;
   }
 
   /* Specs Table */
-  .specs-block { margin-top: 3rem; }
+  .specs-block { margin-top: 3rem; overflow-x:auto; }
   .specs-block__title { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--color-gray-900); border-bottom: 2px solid var(--color-accent); padding-bottom: 0.5rem; }
   .specs-table { width: 100%; border-collapse: collapse; }
   .specs-table th { text-align: left; padding: 0.875rem 1.25rem; background: var(--color-primary); color: #fff; font-weight: 600; font-size: 0.9375rem; }
@@ -241,35 +226,35 @@ const waHref = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
     border: 2px solid var(--color-primary);
   }
   .sidebar-card__title { font-size: 1rem; font-weight: 700; color: var(--color-gray-900); margin-bottom: 0.5rem; }
-  .sidebar-card__desc { font-size: 0.8125rem; color: var(--color-gray-600); line-height: 1.5; margin-bottom: 1rem; }
+  .sidebar-card__desc { font-size: 0.875rem; color: var(--color-gray-600); line-height: 1.5; margin-bottom: 1rem; }
 
-  .sidebar-btn { display: block; width: 100%; text-align: center; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; transition: background 0.2s; }
+  .sidebar-btn { display: block; width: 100%; text-align: center; padding: 0.75rem 1rem; border-radius:var(--radius-md); font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; transition: background 0.2s; }
   .sidebar-btn--primary { background: var(--color-primary); color: #fff; }
   .sidebar-btn--primary:hover { background: var(--color-secondary); }
-  .sidebar-btn--wa { background: #25D366; color: #fff; }
+  .sidebar-btn--wa { background: #25D366; color: #102a1a; }
   .sidebar-btn--wa:hover { background: #1fb855; }
 
   .sidebar-nav { display: flex; flex-direction: column; }
-  .sidebar-nav__link { padding: 0.5rem 0; font-size: 0.8125rem; color: var(--color-gray-700); border-bottom: 1px solid var(--color-gray-100); }
+  .sidebar-nav__link { padding: 0.5rem 0; font-size: 0.875rem; color: var(--color-gray-700); border-bottom: 1px solid var(--color-gray-100); }
   .sidebar-nav__link:hover { color: var(--color-primary); }
   .sidebar-nav__link--active { color: var(--color-primary); font-weight: 600; }
   .sidebar-nav__link:last-child { border-bottom: none; }
-  .sidebar-nav__back { display: block; margin-top: 0.75rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-primary); }
+  .sidebar-nav__back { display: block; margin-top: 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--color-primary); }
 
   .sidebar-related { display: flex; flex-direction: column; }
-  .sidebar-related__item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--color-gray-100); font-size: 0.8125rem; color: var(--color-gray-700); }
+  .sidebar-related__item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--color-gray-100); font-size: 0.875rem; color: var(--color-gray-700); }
   .sidebar-related__item:last-child { border-bottom: none; }
   .sidebar-related__item:hover { color: var(--color-primary); }
   .sidebar-related__arrow { color: var(--color-primary); font-weight: 600; }
 
   @media (max-width: 1024px) {
-    .product-hero__grid { grid-template-columns: 1fr; gap: 2rem; }
-    .product-layout { grid-template-columns: 1fr 300px; gap: 2rem; }
+
+    .product-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 2rem; }
   }
   @media (max-width: 768px) {
     .product-layout { grid-template-columns: 1fr; }
     .product-sidebar { position: static; }
-    .product-hero__specs { grid-template-columns: 1fr; }
-    .product-hero__spec { border-right: none; }
+
+
   }
 </style>

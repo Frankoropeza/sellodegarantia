@@ -1,6 +1,6 @@
 ---
 title: "Etiqueta de Seguridad con Holograma PVC"
-description: "Etiqueta retráctil de PVC con holograma de seguridad integrado. Evidencia manipulación, difícil de falsificar. Para medicamentos, licores premium y."
+description: "Etiqueta retráctil de PVC con holograma de seguridad integrado. Evidencia manipulación, difícil de falsificar. Para medicamentos y licores premium."
 categoria: "etiquetas-impresas"
 subcategoria: "etiqueta-seguridad"
 imagen: "/img/productos/etiqueta-seguridad-holograma-pvc.avif"

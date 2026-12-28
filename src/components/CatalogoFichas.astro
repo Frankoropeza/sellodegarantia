@@ -1,0 +1,17 @@
+---
+import { CATEGORIES } from '../config/site';
+import SectionHeading from './SectionHeading.astro';
+import ProductCard from './ProductCard.astro';
+---
+<section class="section" id="productos">
+  <div class="container">
+    <SectionHeading eyebrow="Catálogo" title="Seis familias para el sellado y el empaque" body={[
+      'Fabricamos sellos de garantía, mangas retráctiles, etiquetas impresas, preformas y película en rollo. Para aplicarlos, también encontrará túneles de calor y aplicadoras.',
+      'Seleccione una familia por la zona que necesita cubrir o vaya a una presentación concreta. Cada ficha describe el material o equipo y las opciones disponibles.',
+    ]} />
+    <div class="reticula">
+      {CATEGORIES.map(c => <ProductCard title={c.title} href={`/productos/${c.slug}/`}
+        image={c.image} description={c.subtitle} variants={c.subcategories} />)}
+    </div>
+  </div>
+</section>

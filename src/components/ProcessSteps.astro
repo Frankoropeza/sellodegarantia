@@ -1,0 +1,33 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Img from './Img.astro';
+interface Paso {title:string; href:string; image:string; alt:string; texto:string}
+interface Props {items?: Paso[]; title?: string; body?: string[]}
+const {items, title = 'Del envase a la cotización', body = [
+  'Si ya utiliza un sello, puede tomarlo como referencia. Si está preparando un envase nuevo, empiece por la parte que necesita sellar y la que debe quedar visible.',
+  'Estos cuatro pasos reúnen la información del pedido. Puede enviar una fotografía cuando necesite ayuda para identificar la presentación.',
+]} = Astro.props;
+const pasos = items ?? [
+  {title:'Medidas del envase',href:'/cotizar/',image:'/img/productos/sello-liso-transparente-aplicado-botella.avif',alt:'Banda transparente aplicada a una botella',texto:'Indique el tipo de envase y la zona que necesita cubrir. Para un sello de tapa, anote el diámetro y la altura de la banda.'},
+  {title:'Selección de la película',href:'/productos/',image:'/img/hero/rollo-pelicula-pvc-transparente.avif',alt:'Película de PVC transparente en rollo',texto:'Describa cómo se coloca la película en su línea. Compare bandas, mangas, preformas o bobinas según la pieza que desea obtener.'},
+  {title:'Diseño e impresión',href:'/productos/etiquetas-impresas/',image:'/img/productos/sello-impreso-6-tintas-pvc.avif',alt:'Sello de PVC con impresión',texto:'Señale si prefiere película lisa o impresa. Si lleva impresión, identifique qué logotipo, texto o código necesita reproducir.'},
+  {title:'Cotización del pedido',href:'/cotizar/',image:'/img/productos/bobina-medida-personalizada-lote.avif',alt:'Lote de bobinas de película a medida',texto:'Comparta la cantidad aproximada y la localidad de entrega. Incluya los datos de contacto para que el equipo pueda responder a su solicitud.'},
+];
+---
+<section class="section" id="proceso"><div class="container">
+  <SectionHeading eyebrow="Cómo trabajamos" title={title} body={body} />
+  <ol class="pasos">{pasos.map((p,i) => <li>
+    <h3><span>{i + 1}.</span> <a href={p.href}>{p.title}</a></h3>
+    <Img uso="tarjeta" src={p.image} alt={p.alt} />
+    <p>{p.texto}</p>
+  </li>)}</ol>
+</div></section>
+<style>
+  .pasos { display:grid; gap:1rem; }
+  li { min-width:0; display:grid; grid-row:span 3; grid-template-rows:subgrid; gap:.8rem; border-top:2px solid var(--color-primary); padding-top:1rem; }
+  h3 { font-size:1.125rem; }
+  a { color:var(--color-primary); text-decoration:underline; }
+  li :global(img) { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+  @media(min-width:38rem) { .pasos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(min-width:64rem) { .pasos { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+</style>

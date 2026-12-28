@@ -1,27 +1,24 @@
 ---
+import Img from './Img.astro';
 interface Props {
   images: string[];
   title: string;
 }
 
 const { images, title } = Astro.props;
-const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="600" height="450" fill="%230047AB"%3E%3Crect width="600" height="450" opacity="0.08"/%3E%3Ctext x="300" y="225" text-anchor="middle" dominant-baseline="middle" font-family="Inter,sans-serif" font-size="14" fill="%23475569"%3EImagen pendiente%3C/text%3E%3C/svg%3E';
+
 ---
 
 <div class="pgallery">
-  <h2 class="pgallery__title">Galería del Producto</h2>
+  <h2 class="pgallery__title">Galería del producto</h2>
   <div class="pgallery__grid">
     {images.map((img, i) => (
       <div class="pgallery__item">
-        <img
-          src={img || placeholder}
+        <Img uso="galeria"
+          src={img}
           alt={`${title} — vista ${i + 1}`}
-          width="600"
-          height="450"
           loading="lazy"
-          decoding="async"
           class="pgallery__img"
-          onerror={`this.src='${placeholder}'`}
         />
       </div>
     ))}

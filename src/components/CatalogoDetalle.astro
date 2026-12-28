@@ -1,0 +1,54 @@
+---
+import { enOracion } from '../lib/titulos';
+import { CATEGORIES } from '../config/site';
+import { getCollection } from 'astro:content';
+import SectionHeading from './SectionHeading.astro';
+import Img from './Img.astro';
+const productos = await getCollection('productos');
+const orientacion: Record<string, [string, string]> = {
+  'sellos-de-garantia': ['Para la unión entre la tapa y el envase, elija una banda que permita reconocer la primera apertura. La película transparente conserva a la vista el cierre original.', 'Si necesita identificar la marca en la tapa, revise los sellos de color y los impresos. La presentación con perforación incorpora una línea de apertura.'],
+  'mangas-retractiles': ['La manga completa rodea el cuerpo del envase. La parcial permite dejar visible el contenido de la botella o una parte de su etiqueta.', 'Para agrupar envases en una presentación conjunta, consulte la manga multipak. Si el consumidor debe retirar la envoltura, compare la opción con perforación.'],
+  'etiquetas-impresas': ['La etiqueta retráctil se adapta al contorno del envase y puede ocupar toda su superficie o una franja. Determine primero en qué zona necesita mostrar el diseño.', 'El catálogo distingue las etiquetas para información de producto de las promocionales. Si ya cuenta con un diseño, indique dónde deben quedar el logotipo y el código de barras.'],
+  'preformas-y-capsulas': ['Las cápsulas se colocan en el cuello de botellas de vino, licor y destilados. La forma del cuello y de la tapa orienta la elección de la pieza.', 'Para frascos de salsas, aderezos, aceites o vinagres, compare las preformas. La presentación impresa permite incorporar un diseño sobre el cierre.'],
+  'pelicula-en-rollo': ['Cuando el corte y la aplicación se hacen en su línea, la película se entrega en bobina. Conviene identificar qué ancho recibe el equipo antes de seleccionar el rollo.', 'El catálogo reúne las presentaciones por calibre y las bobinas a medida. Si su línea necesita material impreso, revise la bobina para máquinas automáticas.'],
+  'maquinaria-de-aplicacion': ['La aplicadora posiciona la manga y el túnel aporta el calor que contrae la película sobre el envase. Revise qué operación necesita incorporar a la línea.', 'Compare los equipos automáticos y semiautomáticos, los túneles y la pistola de calor. Para una máquina que ya está en uso, hay una ficha de refacciones y servicio técnico.'],
+};
+---
+<section class="section" id="familias">
+  <div class="container">
+    <SectionHeading eyebrow="Familias a fondo" title="¿Qué parte del envase necesita cubrir?" body={[
+      'Una banda para la tapa, una etiqueta para el cuerpo y una cápsula para el cuello resuelven necesidades distintas. Compare la superficie que cubre cada presentación.',
+      'Si cuenta con una línea de empaque, también puede elegir la película en rollo y revisar los equipos con los que se coloca o contrae sobre el envase.',
+    ]} />
+    {CATEGORIES.map(c => {
+      const ejemplo = productos.find(p => p.data.categoria === c.slug && p.data.orden === 1);
+      const fotos = ejemplo?.data.galeria?.slice(0, 2) ?? [];
+      return <article class="detalle">
+        <div class="detalle__texto">
+          <h3><a href={`/productos/${c.slug}/`}>{enOracion(c.title)}</a></h3>
+          {orientacion[c.slug].map(p => <p>{p}</p>)}
+          <ul>{c.subcategories.slice(0, 3).map(v => <li><a href={v.href}>{v.name}</a></li>)}</ul>
+        </div>
+        <div class="detalle__galeria">
+          <Img src={c.slug === 'mangas-retractiles' ? '/img/productos/manga-completa-lisa-antes-despues.avif' : c.image} alt={c.slug === 'mangas-retractiles' ? 'Manga lisa antes y después de la aplicación' : c.title} uso="galeria" />
+          {fotos.map((src, i) => <Img src={src} alt={`${c.subcategories[0].name}, vista ${i + 1}`} uso="miniatura" />)}
+        </div>
+      </article>;
+    })}
+  </div>
+</section>
+<style>
+  .detalle { display:grid; gap:1.5rem; align-items:center; border-top:1px solid var(--color-gray-300); padding-block:var(--space-fluid-32-56); }
+  h3 { font-size:var(--text-fluid-24-36); margin-bottom:1rem; }
+  p { margin:.75rem 0; max-width:62ch; line-height:1.65; }
+  ul { padding-left:1.2rem; list-style:disc; margin-top:1rem; }
+  li + li { margin-top:.4rem; }
+  a { color:var(--color-primary); text-decoration:underline; text-underline-offset:.15em; }
+  .detalle__galeria { display:grid; grid-template-columns:2fr 1fr; gap:.5rem; }
+  .detalle__galeria :global(img) { width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; }
+  .detalle__galeria :global(img:first-child) { grid-row:span 2; aspect-ratio:auto; }
+  @media(min-width:50rem) {
+    .detalle { grid-template-columns:1fr 1fr; gap:var(--space-fluid-32-80); }
+    .detalle:nth-of-type(even) .detalle__texto { order:2; }
+  }
+</style>

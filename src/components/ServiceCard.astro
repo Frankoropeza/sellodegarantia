@@ -1,4 +1,6 @@
 ---
+import { enOracion } from '../lib/titulos';
+import Img from './Img.astro';
 interface Props {
   title: string;
   description: string;
@@ -12,15 +14,15 @@ const { title, description, href, image } = Astro.props;
 <article class="service-card">
   <div class="service-card__image-wrapper">
     {image ? (
-      <img src={image} alt={title} class="service-card__image" loading="lazy" decoding="async" width="640" height="360" />
+      <Img uso="tarjeta" src={image} alt={title} class="service-card__image" />
     ) : (
       <div class="service-card__image-placeholder"></div>
     )}
   </div>
   <div class="service-card__body">
-    <h3 class="service-card__title">{title}</h3>
+    <h3 class="service-card__title">{enOracion(title)}</h3>
     <p class="service-card__desc">{description}</p>
-    <a href={href} class="service-card__btn">{title}</a>
+    <a href={href} class="service-card__btn">{enOracion(title)}</a>
   </div>
 </article>
 
@@ -81,7 +83,7 @@ const { title, description, href, image } = Astro.props;
     font-weight: 600;
     padding: 0.875rem 1.5rem;
     margin-top: auto;
-    border-radius: 8px;
+    border-radius:var(--radius-md);
     background: var(--color-primary, #0047AB);
     color: #fff;
     text-align: center;

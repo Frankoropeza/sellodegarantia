@@ -1,6 +1,6 @@
 ---
 title: "Sello Farmacéutico COFEPRIS y FDA"
-description: "Sello de garantía PVC grado alimenticio para medicamentos y suplementos. Sin DEHP, sin metales pesados. Compatible COFEPRIS, NOM y FDA. Ficha técnica y."
+description: "Sello de garantía PVC grado alimenticio para medicamentos y suplementos. Sin DEHP, sin metales pesados. Compatible COFEPRIS, NOM y FDA. Incluye ficha técnica."
 categoria: "sellos-de-garantia"
 subcategoria: "sello-farmaceutico"
 imagen: "/img/productos/sello-farmaceutico-medicamento.avif"

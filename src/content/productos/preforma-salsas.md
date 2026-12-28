@@ -1,6 +1,6 @@
 ---
 title: "Preforma PVC para Salsas y Aderezos"
-description: "Preforma de PVC termoencogible para frascos y botellas de salsas, aderezos, mole, chilpotle y condimentos. Resistente a humedad y aceites. Diámetros."
+description: "Preforma de PVC termoencogible para frascos y botellas de salsas, aderezos, mole, chilpotle y condimentos. Resistente a humedad y aceites."
 categoria: "preformas-y-capsulas"
 subcategoria: "preforma-salsas"
 imagen: "/img/productos/preforma-salsas-pvc.avif"

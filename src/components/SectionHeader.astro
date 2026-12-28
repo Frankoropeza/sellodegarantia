@@ -1,53 +1,9 @@
 ---
-interface Props {
-  title: string;
-  subtitle: string;
-  badge?: string;
-}
-
+import SectionHeading from './SectionHeading.astro';
+interface Props { title: string; subtitle: string; badge?: string }
 const { title, subtitle, badge } = Astro.props;
+const sentences = subtitle.match(/[^.!?]+[.!?]+|[^.!?]+$/g)?.map(s => s.trim()) ?? [subtitle];
 ---
-
-<div class="section-header">
-  <div class="section-header__left">
-    {badge && <span class="section-header__badge">{badge}</span>}
-    <h2 class="section-header__title">{title}</h2>
-  </div>
-  <div class="section-header__right">
-    <p class="section-header__subtitle">{subtitle}</p>
-  </div>
-</div>
-
-<style>
-  .section-header {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-    margin-bottom: var(--space-10);
-  }
-  .section-header__badge {
-    display: inline-block;
-    color: var(--color-primary);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: var(--space-2);
-  }
-  .section-header__title {
-    font-size: var(--font-size-3xl);
-    color: var(--color-gray-900);
-  }
-  .section-header__subtitle {
-    font-size: var(--font-size-lg);
-    color: var(--color-gray-600);
-    line-height: var(--line-height-relaxed);
-  }
-  @media (min-width: 768px) {
-    .section-header {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-12);
-      align-items: end;
-    }
-  }
-</style>
+{sentences.length > 1
+  ? <SectionHeading eyebrow={badge} title={title} body={[sentences[0], sentences.slice(1).join(' ')]} />
+  : <SectionHeading eyebrow={badge} title={title} desc={subtitle} />}

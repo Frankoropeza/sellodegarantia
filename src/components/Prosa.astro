@@ -1,0 +1,8 @@
+---
+import TablaProsa from './TablaProsa.astro';
+import ListaItemProsa from "./ListaItemProsa.astro";
+import Img from './Img.astro';
+import MarkdownHeading from "./MarkdownHeading.astro";
+const { Content } = Astro.props;
+---
+<Content components={{ li: ListaItemProsa, img: Img, h1: MarkdownHeading, table: TablaProsa }} />

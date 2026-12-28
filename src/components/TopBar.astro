@@ -1,65 +1,26 @@
 ---
-import { PHONE, PHONE_HREF, WHATSAPP_HREF, HOURS } from '../lib/config';
+import { SITE, CONTACT, telUrl, waUrl, mensajeDeProducto } from '../config/site';
 ---
-
-<div class="topbar" id="topbar">
-  <div class="topbar__inner">
-    <span class="topbar__keyword">Fabricantes de sellos de garantía y película termoencogible en México</span>
-    <div class="topbar__right">
-      <a href={PHONE_HREF} class="topbar__link">📞 {PHONE}</a>
-      <a href={WHATSAPP_HREF} target="_blank" rel="noopener" class="topbar__link topbar__link--wa">💬 WhatsApp</a>
-      <span class="topbar__hours">🕐 {HOURS.display}</span>
+<aside class="topbar" aria-label="Contacto directo">
+  <div class="topbar-inner">
+    <span class="claim">{SITE.topbarClaim}</span>
+    <span class="claim-short">Sellos de PVC</span>
+    <div class="contacts">
+      <a class="email" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      <a href={telUrl()}>{CONTACT.phone}</a>
+      <a href={waUrl(mensajeDeProducto(Astro.url.pathname))} target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </div>
-</div>
-
-<script is:inline>
-(function(){
-  var tb=document.getElementById('topbar');
-  if(!tb)return;
-  tb.style.transition='transform 0.3s ease';
-  window.addEventListener('scroll',function(){
-    tb.style.transform=window.scrollY>80?'translateY(-100%)':'translateY(0)';
-  },{passive:true});
-})();
-</script>
-
+</aside>
 <style>
-  .topbar {
-    background: var(--color-secondary);
-    color: var(--color-white);
-    font-size: var(--font-size-xs);
-    padding: var(--space-2) 0;
-  }
-  .topbar__inner {
-    max-width: var(--container-max);
-    margin: 0 auto;
-    padding: 0 var(--container-padding);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-  }
-  .topbar__keyword {
-    opacity: 0.85;
-  }
-  .topbar__right {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-  }
-  .topbar__link {
-    opacity: 0.9;
-  }
-  .topbar__link:hover {
-    opacity: 1;
-  }
-  .topbar__hours {
-    opacity: 0.75;
-  }
-  @media (max-width: 768px) {
-    .topbar__keyword { display: none; }
-    .topbar__inner { justify-content: center; }
-  }
+  .topbar { --c-primary:var(--color-primary); background:var(--color-secondary); color:white; border-bottom:2px solid var(--c-primary); font-size:.875rem; }
+  .topbar-inner, .contacts { display:flex; align-items:center; gap:1rem; }
+  .topbar-inner { justify-content:space-between; padding:.45rem var(--container-padding); }
+  .contacts { flex:none; white-space:nowrap; }
+  .contacts a { color:inherit; }
+  .contacts a:hover { text-decoration:underline; }
+  .claim-short { display:none; }
+  @media (max-width:64rem) { .claim { display:none; } .claim-short { display:inline; } }
+  @media (max-width:42rem) { .contacts .email { display:none; } .topbar-inner, .contacts { gap:.6rem; } }
+  @media (max-width:21rem) { .claim-short { display:none; } .topbar-inner { justify-content:center; } }
 </style>

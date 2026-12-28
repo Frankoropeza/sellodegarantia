@@ -1,17 +1,14 @@
 ---
+import { enOracion } from '../../lib/titulos';
 import Base from '../../layouts/Base.astro';
-import TopBar from '../../components/TopBar.astro';
-import Header from '../../components/Header.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import Hero from '../../components/Hero.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
-import FaqSection from '../../components/FaqSection.astro';
-import Footer from '../../components/Footer.astro';
-import WhatsAppBubble from '../../components/WhatsAppBubble.astro';
-import Breadcrumb from '../../components/Breadcrumb.astro';
+import FAQWithContact from '../../components/FAQWithContact.astro';
 
-import { SITE_NAME } from '../../lib/config';
-import { organizationSchema, localBusinessSchema, faqSchema, serviceSchema, breadcrumbSchema } from '../../lib/seo';
+import { SITE_NAME } from '../../config/site';
+import { organizationSchema, localBusinessSchema, serviceSchema, breadcrumbSchema } from '../../lib/seo';
 
 const faqs = [
   {
@@ -55,14 +52,13 @@ const structuredData = [
     url: '/productos/preformas-y-capsulas/',
     category: 'Preformas y Cápsulas',
   }),
-  faqSchema(faqs),
   breadcrumbSchema(breadcrumbs),
 ];
 
 const productos = [
   {
     title: 'Cápsula para Vino',
-    subtitle: 'Cápsula PVC termoencogible para botellas Burdeos y Borgoña',
+    subtitle: 'Cápsula de PVC termoencogible para botellas Burdeos y Borgoña',
     specs: [
       'Diámetros 30mm a 38mm',
       'Compatible con corcho y screw-cap',
@@ -135,45 +131,36 @@ const productos = [
 ];
 ---
 
-<Base
+<Base footerNote="Precios de planta. Sin intermediarios. Usted habla directo con quien fabrica su cápsula." faqEnContenido faqItems={faqs} breadcrumbs={breadcrumbs}
   title={`Preformas y Cápsulas de PVC Termoencogible | ${SITE_NAME}`}
   description="Cápsulas y preformas termoencogibles para botellas de vino, licor, mezcal, salsas y aceites. Lisas o impresas. Fabricante directo en México. Desde 2,000."
   structuredData={structuredData}
 >
-  <TopBar />
-  <Header />
-
-  <Breadcrumb items={breadcrumbs} />
 
   <Hero
     badge="Cápsulas Premium"
-    title="Preformas y Cápsulas de PVC Termoencogible"
-    description="Cápsulas y preformas termoencogibles para el cuello y tapa de botellas. Presentación premium para vinos, licores, mezcales, salsas y aceites. Fabricación a medida en CDMX."
-    primaryCta={{ text: 'Cotizar Cápsulas', href: '/cotizar/' }}
-    secondaryCta={{ text: 'Pedir Muestras', href: '/contacto/' }}
+    title="Preformas y Cápsulas"
+    accent="de PVC termoencogible"
+    subtitle="Cápsulas y preformas termoencogibles para el cuello y tapa de botellas. Presentación premium para vinos, licores, mezcales, salsas y aceites. Fabricación a medida en CDMX."
+    primaryCta={{ text: 'Cotización de cápsulas', href: '/cotizar/' }}
+    secondaryCta={{ text: 'Muestras del producto', href: '/contacto/' }}
     metrics={[
       { value: '18-45', label: 'mm diámetro' },
       { value: '6', label: 'Tintas' },
       { value: '2K', label: 'Mín. piezas' },
       { value: '28', label: 'Años experiencia' },
     ]}
-  >
-    <Fragment slot="hero-seo">
-      <div class="hero-seo">
-        <p class="hero-seo__text">
-          Las cápsulas y preformas termoencogibles son la forma más elegante de sellar una botella. A diferencia del sello de banda que solo cubre la unión tapa-envase, la cápsula cubre el cuello completo de la botella creando una presentación uniforme y premium. En Sello de Garantía fabricamos cápsulas desde 18mm hasta 45mm de diámetro para el segmento de bebidas alcohólicas (vinos, mezcales, licores, destilados artesanales) y para la industria alimenticia (salsas, aderezos, aceites, vinagres).
-        </p>
-        <p class="hero-seo__text">
-          Toda nuestra película PVC es grado alimenticio con certificación para contacto indirecto con alimentos y bebidas. Fabricamos cápsulas lisas en cristal o colores estándar, y cápsulas impresas por rotograbado con hasta 6 tintas para logotipo, cosecha, denominación de origen, NOM y cualquier dato legal. El pedido mínimo para cápsulas lisas es de 2,000 piezas — ideal para bodegas y productores artesanales que trabajan con lotes pequeños. Atendemos todo México con envío a domicilio.
-        </p>
-      </div>
-    </Fragment>
-  </Hero>
+    descRight={[
+      "Las cápsulas y preformas termoencogibles son la forma más elegante de sellar una botella. A diferencia del sello de banda que solo cubre la unión tapa-envase, la cápsula cubre el cuello completo de la botella creando una presentación uniforme y premium. En Sello de Garantía fabricamos cápsulas desde 18mm hasta 45mm de diámetro para el segmento de bebidas alcohólicas (vinos, mezcales, licores, destilados artesanales) y para la industria alimenticia (salsas, aderezos, aceites, vinagres).",
+      "Toda nuestra película PVC es grado alimenticio con certificación para contacto indirecto con alimentos y bebidas. Fabricamos cápsulas lisas en cristal o colores estándar, y cápsulas impresas por rotograbado con hasta 6 tintas para logotipo, cosecha, denominación de origen, NOM y cualquier dato legal. El pedido mínimo para cápsulas lisas es de 2,000 piezas — ideal para bodegas y productores artesanales que trabajan con lotes pequeños. Atendemos todo México con envío a domicilio.",
+    ]}
+  />
+
 
   <CtaBanner
     title="¿Necesita cápsulas para sus botellas?"
     subtitle="Envíenos una muestra de su botella y cotizamos la cápsula exacta."
-    btnText="Solicitar Cotización"
+    btnText="Cotización de película PVC"
     btnHref="/cotizar/"
     variant="accent"
   />
@@ -185,35 +172,10 @@ const productos = [
         title="Tipos de Preformas y Cápsulas"
         subtitle="Para cada tipo de botella y cada industria. Contáctenos para asesoría personalizada."
       />
-      <div class="products-grid">
-        {productos.map((p) => (
-          <article class="product-card">
-            <div class="product-card__image-wrap">
-              {p.image ? (
-                <img src={p.image} alt={p.title} class="product-card__image" loading="lazy" decoding="async" width="640" height="360" />
-              ) : (
-                <div class="product-card__placeholder"></div>
-              )}
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__title">{p.title}</h3>
-              <p class="product-card__sub">{p.subtitle}</p>
-              <ul class="product-card__specs">
-                {p.specs.map((spec) => (
-                  <li class="product-card__spec">{spec}</li>
-                ))}
-              </ul>
-              <div class="product-card__ctas">
-                {p.slug ? (
-                  <a href={`/productos/${p.slug}/`} class="product-card__btn product-card__btn--primary">Especificaciones de {p.title.toLowerCase()}</a>
-                ) : (
-                  <a href="/cotizar/" class="product-card__btn product-card__btn--primary">Cotizar</a>
-                )}
-                <a href="/contacto/" class="product-card__btn product-card__btn--outline">Pedir muestra</a>
-              </div>
-            </div>
-          </article>
-        ))}
+      <div class="reticula">
+        {productos.map(p => <ProductCard title={p.title} href={`/productos/${p.slug}/`}
+          image={p.image} description={p.subtitle} variants={p.specs.map(name => ({name}))}
+          contact={`Muestras de ${enOracion(p.title, false)}`} />)}
       </div>
     </div>
   </section>
@@ -225,7 +187,7 @@ const productos = [
         title="Datos Técnicos de Cápsulas y Preformas"
         subtitle="Información para su equipo de producción y control de calidad."
       />
-      <div class="specs-table-wrap">
+      <div class="specs-table-wrap" tabindex="0" role="region" aria-label="Datos Técnicos de Cápsulas y Preformas">
         <table class="specs-table">
           <thead>
             <tr>
@@ -255,57 +217,21 @@ const productos = [
   <CtaBanner
     title="¿Listo para cotizar sus cápsulas?"
     subtitle="Respuesta en menos de 24 horas. Muestras sin costo a cualquier parte de México."
-    btnText="Solicitar Cotización"
+    btnText="Cotización de película PVC"
     btnHref="/cotizar/"
     variant="primary"
   />
 
-  <section class="section" id="faq">
-    <div class="container">
-      <SectionHeader
-        badge="Preguntas Frecuentes"
-        title="Sobre Preformas y Cápsulas"
-        subtitle="Las dudas más comunes sobre cápsulas y preformas termoencogibles."
-      />
-    </div>
-    <FaqSection items={faqs} />
-  </section>
 
-  <CtaBanner
-    title="Fabricante directo — precios de planta"
-    subtitle="Sin intermediarios. Usted habla directo con quien fabrica su cápsula."
-    btnText="Contactar"
-    btnHref="/contacto/"
-    variant="accent"
+  <FAQWithContact items={faqs}
+        eyebrow="Preguntas Frecuentes"
+        title="Sobre Preformas y Cápsulas"
+        desc="Las dudas más comunes sobre cápsulas y preformas termoencogibles."
   />
 
-  <Footer />
-  <WhatsAppBubble />
 </Base>
 
 <style>
-  .hero-seo { display: flex; flex-direction: column; gap: var(--space-4); }
-  .hero-seo__text { background: rgba(255,255,255,0.08); padding: var(--space-5); border-radius: var(--radius-md); font-size: var(--font-size-sm); line-height: var(--line-height-relaxed); color: rgba(255,255,255,0.88); }
-  .products-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
-  @media (min-width: 640px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 900px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
-  .product-card { background: #fff; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04); }
-  .product-card__image-wrap { aspect-ratio: 16/9; background: var(--color-primary, #0047AB); overflow: hidden; }
-  .product-card__image { width: 100%; height: 100%; object-fit: cover; }
-  .product-card__placeholder { width: 100%; height: 100%; background: var(--color-primary, #0047AB); opacity: 0.15; }
-  .product-card__body { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; gap: 0.5rem; }
-  .product-card__title { font-size: 1.125rem; font-weight: 700; color: var(--color-gray-900); margin: 0; }
-  .product-card__sub { font-size: 0.875rem; color: var(--color-gray-600); margin: 0; }
-  .product-card__specs { display: flex; flex-direction: column; gap: 0; flex: 1; margin-top: 0.25rem; }
-  .product-card__spec { font-size: 0.875rem; color: var(--color-gray-900); padding: 0.5rem 0; padding-left: 1rem; border-bottom: 1px solid var(--color-accent, #FF6B00); position: relative; }
-  .product-card__spec::before { content: "•"; position: absolute; left: 0; color: var(--color-primary, #0047AB); font-weight: 700; }
-  .product-card__spec:last-child { border-bottom: none; }
-  .product-card__ctas { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.75rem; }
-  .product-card__btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 600; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; transition: background 0.2s; }
-  .product-card__btn--primary { background: var(--color-primary, #0047AB); color: #fff; }
-  .product-card__btn--primary:hover { background: var(--color-secondary, #1A1A2E); }
-  .product-card__btn--outline { background: transparent; color: var(--color-primary, #0047AB); border: 2px solid var(--color-primary, #0047AB); }
-  .product-card__btn--outline:hover { background: var(--color-primary, #0047AB); color: #fff; }
   .specs-table-wrap { overflow-x: auto; margin-top: var(--space-6); }
   .specs-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
   .specs-table th { text-align: left; padding: 0.875rem 1.25rem; background: var(--color-primary, #0047AB); color: #fff; font-weight: 600; }

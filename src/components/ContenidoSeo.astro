@@ -1,0 +1,29 @@
+---
+import { CONTENIDO_PORTADA } from '../config/site';
+import SectionHeading from './SectionHeading.astro';
+---
+<section class="section" id="sellado"><div class="container">
+  <SectionHeading eyebrow="Aplicación" title={CONTENIDO_PORTADA.title} body={CONTENIDO_PORTADA.body} />
+  <div class="lectura">
+    <div>
+      <h3>El cierre y la primera apertura</h3>
+      <p>El sello de garantía rodea la unión entre la tapa y el cuerpo del envase. Al elegirlo, considere cómo queda colocada la banda y qué parte se rompe cuando se abre la tapa. En el catálogo puede comparar el <a href="/productos/sello-liso-transparente/">sello liso transparente</a> con el <a href="/productos/sello-perforado/">sello con perforación de apertura</a>.</p>
+      <h3>La información que se imprime sobre la película</h3>
+      <p>Cuando la banda también identifica la marca, indique cuánto espacio ocupa el logotipo y qué texto debe permanecer legible. Revise las opciones de <a href="/productos/sello-impreso-6-tintas/">sello impreso a seis tintas</a> y las <a href="/productos/etiquetas-impresas/">etiquetas impresas para el cuerpo del envase</a>.</p>
+    </div>
+    <aside><h3>Datos de su envase</h3>
+      <ul><li>Diámetro de la tapa y altura de la banda.</li><li>Material liso o diseño para imprimir.</li><li>Cantidad de piezas y forma de aplicación.</li><li>Destino de entrega.</li></ul>
+      <a href="/cotizar/">Cotización de sellos a medida</a>
+    </aside>
+  </div>
+</div></section>
+<style>
+  .lectura { display:grid; gap:2rem; align-items:start; }
+  .lectura h3 { font-size:1.25rem; }
+  p { line-height:1.65; margin:.7rem 0 1.5rem; max-width:66ch; }
+  aside { padding:1.5rem; background:var(--color-gray-50); border-top:3px solid var(--color-accent); }
+  ul { list-style:disc; padding-left:1.25rem; margin:1rem 0; }
+  li + li { margin-top:.5rem; }
+  a { color:var(--color-primary); text-decoration:underline; }
+  @media(min-width:50rem) { .lectura { grid-template-columns:2fr 1fr; } }
+</style>
